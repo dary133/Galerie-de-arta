@@ -1,0 +1,9 @@
+{
+  "resource": "artworks",
+  "title": "title",
+  "done": "sold",
+  "sample": {
+    "artwork_type": "Painting",
+    "image": "/tablouri/sunset.png"
+  }
+}

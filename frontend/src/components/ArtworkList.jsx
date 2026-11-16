@@ -1,4 +1,3 @@
-
 import ArtworkCard from "./ArtworkCard.jsx";
 
 export default function ArtworkList({
@@ -8,7 +7,11 @@ export default function ArtworkList({
   onPreview
 }) {
   if (artworks.length === 0) {
-    return <p className="empty">No artworks available.</p>;
+    return (
+      <p className="empty" data-testid="empty">
+        No artworks available.
+      </p>
+    );
   }
 
   return (

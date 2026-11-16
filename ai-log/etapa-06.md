@@ -1,9 +1,11 @@
-## Stage 6 – AI Usage
+# Stage 6 – AI Usage
 
 **Tool:** ChatGPT
 
-**Purpose:** Understanding API integration and error handling in React.
+**Purpose:** Understanding how to load artwork data from an API using React, `fetch`, and `useEffect`.
 
-**Prompt:** Explain how json-server, fetch, and useEffect work together to load artwork data in my Art Gallery project. Why does the application display "No artworks available" instead of an error message when the API is stopped?
+**Prompt:** Explain how to connect my Art Gallery project to json-server, load artworks from db.json, and handle loading and error states. Help me understand why the application displays "No artworks available" instead of an error message when the API is stopped.
 
-**What I learned:** I learned how React retrieves data from an API using useEffect and fetch, and how loading and error states are used to handle different situations. I also understood the difference between an empty artwork list and a failed API request.
+**AI assistance:** ChatGPT explained the role of `json-server`, `fetch`, `useEffect`, and the loading and error states. It also helped me review and adapt `App.jsx` by removing the hardcoded artwork data and correcting the conditional rendering.
+
+**What I learned:** I understood how React retrieves data from an API and why the application needs separate loading, success, and error states. I also learned the difference between an empty artwork list and a failed API request.

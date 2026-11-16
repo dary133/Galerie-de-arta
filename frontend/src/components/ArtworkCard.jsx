@@ -1,4 +1,3 @@
-
 export default function ArtworkCard({
   artwork,
   onToggle,
@@ -10,7 +9,11 @@ export default function ArtworkCard({
     : artwork.artwork_type.toLowerCase();
 
   return (
-    <li className={artwork.sold ? "item-card done" : "item-card"}>
+    <li
+      className={artwork.sold ? "item-card done" : "item-card"}
+      data-testid="item"
+      data-id={artwork.id}
+    >
       <div className="artwork-content">
 
         {/* Artwork preview */}
@@ -34,8 +37,12 @@ export default function ArtworkCard({
                 type="checkbox"
                 checked={artwork.sold}
                 onChange={() => onToggle(artwork.id)}
+                data-testid="item-toggle"
               />
-              <span>{artwork.title}</span>
+
+              <span data-testid="item-title">
+                {artwork.title}
+              </span>
             </label>
           </h3>
 
@@ -55,6 +62,7 @@ export default function ArtworkCard({
           className="btn-danger"
           onClick={() => onDelete(artwork.id)}
           aria-label={`Delete ${artwork.title}`}
+          data-testid="item-delete"
         >
           Delete
         </button>
