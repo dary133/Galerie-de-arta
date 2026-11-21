@@ -1,10 +1,10 @@
 import ArtworkCard from "./ArtworkCard.jsx";
+import styles from "./ArtworkList.module.css";
 
 export default function ArtworkList({
   artworks,
   onToggle,
-  onDelete,
-  onPreview
+  onDelete
 }) {
   if (artworks.length === 0) {
     return (
@@ -15,14 +15,13 @@ export default function ArtworkList({
   }
 
   return (
-    <ul className="item-list">
+    <ul className={styles.list}>
       {artworks.map((artwork) => (
         <ArtworkCard
           key={artwork.id}
           artwork={artwork}
           onToggle={onToggle}
           onDelete={onDelete}
-          onPreview={onPreview}
         />
       ))}
     </ul>

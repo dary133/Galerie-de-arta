@@ -1,0 +1,212 @@
+/* Gallery page layout */
+
+.galleryLayout {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 3fr);
+  gap: 24px;
+  width: 100%;
+  align-items: start;
+}
+
+.formPanel,
+.galleryPanel {
+  min-width: 0;
+}
+
+/* Artwork counter */
+
+.count {
+  display: inline-block;
+  margin: 0;
+  padding: 7px 17px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  color: var(--gold-light);
+  background: var(--count-bg);
+  text-shadow:
+    0 0 4px var(--text-glow),
+    0 0 8px var(--text-glow);
+  backdrop-filter: blur(5px);
+}
+
+/* Artwork type filters */
+
+.filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 20px 0 35px;
+}
+
+.filterButton {
+  padding: 12px 24px;
+  background: var(--dark-green);
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  border-radius: 25px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--glow);
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.filterButton:hover {
+  background: var(--dark-green-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px var(--glow-strong);
+}
+
+.filterButton[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--dark-green);
+  border-color: var(--gold);
+  box-shadow: 0 0 15px var(--glow-strong);
+}
+
+.filterButton:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* Artwork search */
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.searchLabel {
+  font-weight: bold;
+  color: var(--text);
+}
+
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.searchInput {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+.searchInput:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Clear search button */
+
+.clearButton {
+  padding: 12px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--item-bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.clearButton:hover {
+  background: var(--item-hover-bg);
+}
+
+/* Search dropdown */
+
+.searchOptions {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+.searchOption {
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 7px;
+  background: var(--transparent);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.searchOption:hover,
+.searchOption:focus-visible {
+  background: var(--item-hover-bg);
+  color: var(--accent);
+}
+
+.searchEmpty {
+  padding: 10px 15px;
+  color: var(--muted);
+}
+
+/* Back to top */
+
+.backToTop {
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  padding: 12px 22px;
+  background: var(--dark-green);
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 8px var(--glow);
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.backToTop:hover {
+  background: var(--dark-green-soft);
+  color: var(--gold-light);
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px var(--glow-strong);
+}
+
+/* Responsive design */
+
+@media (max-width: 700px) {
+  .galleryLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    gap: 10px;
+  }
+
+  .filterButton {
+    padding: 9px 15px;
+    font-size: 0.85rem;
+  }
+
+  .searchField {
+    flex-wrap: wrap;
+  }
+}

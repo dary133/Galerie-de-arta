@@ -1,0 +1,32 @@
+/* Back to gallery button */
+
+.back {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 24px;
+
+  background: var(--detail-button-bg);
+  color: var(--gold-light);
+  border: 1px solid var(--add-button-border);
+  border-radius: 10px;
+
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.back:hover {
+  background: var(--detail-button-hover);
+  color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px var(--add-button-glow);
+}
+
+.back:focus-visible {
+  outline: 2px solid var(--add-button-border);
+  outline-offset: 3px;
+}

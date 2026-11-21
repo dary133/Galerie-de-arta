@@ -1,0 +1,318 @@
+
+/* General settings */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Site colors */
+
+:root {
+  --dark-green: #0f1a13;
+  --dark-green-soft: #1d2a21;
+  --olive-brown: #2f3b31;
+
+  --brown-dark: #3a2d24;
+  --brown-medium: #6f503d;
+  --brown-soft: #8a6a54;
+
+  --beige-light: #f1e7d8;
+  --beige-soft: #d9c7b1;
+  --beige-muted: #bba892;
+
+  --gold: #d4b96f;
+  --gold-light: #eadb9f;
+  --gold-soft: #c8ab5d;
+  --gold-muted: #b99643;
+
+  --bg: #0f1a13;
+  --bg-secondary: #241c17;
+
+  --panel-bg: rgba(58, 45, 36, 0.92);
+  --item-bg: rgba(46, 59, 50, 0.86);
+  --item-hover-bg: rgba(65, 80, 68, 0.90);
+  --card: #241d18;
+  --image-bg: rgba(241, 231, 216, 0.06);
+  --input-bg: rgba(30, 24, 20, 0.95);
+  --count-bg: rgba(58, 45, 36, 0.42);
+
+  --text: #eadb9f;
+  --muted: #d4c08b;
+  --header-text: #f4e7b5;
+
+  --accent: #d4b96f;
+  --accent-dark: #8a6a54;
+  --accent-soft: #eadb9f;
+
+  --border: #8a6a54;
+  --border-soft: rgba(217, 199, 177, 0.22);
+  --item-border: rgba(217, 199, 177, 0.18);
+  --image-border-soft: rgba(217, 199, 177, 0.20);
+
+  --painting: #243227;
+  --illustration: #8a6a54;
+  --digital: #5f4332;
+
+  --button-text: #f4e7b5;
+  --badge-text: #f7edd0;
+
+  --shadow: rgba(0, 0, 0, 0.30);
+  --shadow-strong: rgba(0, 0, 0, 0.48);
+  --badge-shadow: rgba(0, 0, 0, 0.18);
+
+  --glow: rgba(212, 185, 111, 0.16);
+  --glow-strong: rgba(212, 185, 111, 0.30);
+  --text-glow: rgba(212, 185, 111, 0.35);
+  --text-glow-strong: rgba(212, 185, 111, 0.55);
+
+  --header-overlay: rgba(15, 26, 19, 0.52);
+
+  /* Artwork frames */
+
+  --artwork-frame-gold: #ccb471;
+  --artwork-frame-shadow: rgba(204, 180, 113, 0.25);
+
+  /* Page background */
+
+  --page-glow-left: rgba(138, 106, 84, 0.14);
+  --page-glow-right: rgba(36, 50, 39, 0.22);
+  --transparent: transparent;
+
+  --page-background:
+    radial-gradient(
+      circle at 15% 20%,
+      var(--page-glow-left),
+      var(--transparent) 30%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      var(--page-glow-right),
+      var(--transparent) 40%
+    ),
+    linear-gradient(
+      135deg,
+      var(--bg),
+      var(--bg-secondary)
+    );
+
+  /* Status colors */
+
+  --status-info: #71634d;
+  --status-error: #853f36;
+  --status-error-bg: #f7e9df;
+  --status-error-border: #c99383;
+
+  /* Add artwork button */
+
+  --add-button-bg: #672c35;
+  --add-button-hover: #853c48;
+  --add-button-text: #f1d78b;
+  --add-button-border: #d4b96f;
+  --add-button-glow: rgba(212, 185, 111, 0.30);
+
+  /* Detail page buttons */
+
+  --detail-button-bg: #294737;
+  --detail-button-hover: #3c6048;
+  --detail-card-border: #d8b65c;
+}
+
+/* General page */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--page-background);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Main content */
+
+.container {
+  max-width: 1400px;
+  margin: 55px auto;
+  padding: 0 24px;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 45px;
+  align-items: start;
+}
+
+/* Shared panels */
+
+.panel {
+  width: 100%;
+  padding: 34px;
+
+  background: var(--panel-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 16px 35px var(--shadow),
+    0 0 10px var(--glow);
+}
+
+/* Panel headings */
+
+.panel h2 {
+  margin: 0 0 28px;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--gold-light);
+
+  text-shadow:
+    0 0 4px var(--text-glow),
+    0 0 12px var(--text-glow);
+}
+
+/* Section navigation */
+
+#gallery,
+#clothes,
+#about,
+#add-artwork {
+  scroll-margin-top: 20px;
+}
+
+/* Empty state */
+
+.empty {
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+
+  color: var(--gold-light);
+  text-shadow: 0 0 4px var(--text-glow);
+}
+
+/* Loading message */
+
+.info {
+  padding: 15px;
+  color: var(--status-info);
+  text-align: center;
+}
+
+/* Error message */
+
+.error {
+  padding: 15px;
+  color: var(--status-error);
+
+  background-color: var(--status-error-bg);
+  border: 1px solid var(--status-error-border);
+  border-radius: 8px;
+
+  text-align: center;
+}
+
+/* Keyboard focus */
+
+:focus-visible {
+  outline: 2px solid var(--beige-soft);
+  outline-offset: 3px;
+}
+
+/* Responsive shared layout */
+
+@media (max-width: 700px) {
+  .container {
+    margin: 30px auto;
+    padding: 0 16px;
+  }
+
+  .panel {
+    padding: 24px;
+  }
+}
+
+/* Automatic dark mode */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1510;
+    --bg-secondary: #1f1814;
+    --panel-bg: rgba(52, 40, 32, 0.95);
+    --item-bg: rgba(46, 59, 50, 0.88);
+    --card: #241d18;
+    --image-bg: rgba(241, 231, 216, 0.08);
+
+    --text: #eadb9f;
+    --muted: #d4c08b;
+    --header-text: #f4e7b5;
+
+    --accent: #d9c7b1;
+    --accent-dark: #8a6a54;
+    --accent-soft: #f1e7d8;
+
+    --border: #8a6a54;
+    --border-soft: rgba(217, 199, 177, 0.20);
+
+    --painting: #243227;
+    --illustration: #8a6a54;
+    --digital: #5f4332;
+
+    --button-text: #f4e7b5;
+    --badge-text: #ffffff;
+
+    --shadow: rgba(0, 0, 0, 0.38);
+    --shadow-strong: rgba(0, 0, 0, 0.56);
+
+    --glow: rgba(212, 185, 111, 0.12);
+    --glow-strong: rgba(212, 185, 111, 0.22);
+
+    --text-glow: rgba(212, 185, 111, 0.35);
+    --text-glow-strong: rgba(212, 185, 111, 0.55);
+
+    --header-overlay: rgba(12, 21, 16, 0.60);
+
+    --status-info: #d6c6a8;
+    --status-error: #f0b5a5;
+    --status-error-bg: #382923;
+    --status-error-border: #916a5e;
+  }
+}
+
+/* Manual dark mode */
+
+:root[data-theme="dark"] {
+  --bg: #0c1510;
+  --bg-secondary: #1f1814;
+  --panel-bg: rgba(52, 40, 32, 0.95);
+  --item-bg: rgba(46, 59, 50, 0.88);
+  --image-bg: rgba(241, 231, 216, 0.08);
+
+  --accent: #d9c7b1;
+  --accent-soft: #f1e7d8;
+  --border-soft: rgba(217, 199, 177, 0.20);
+  --badge-text: #ffffff;
+
+  --shadow: rgba(0, 0, 0, 0.38);
+  --shadow-strong: rgba(0, 0, 0, 0.56);
+
+  --glow: rgba(212, 185, 111, 0.12);
+  --glow-strong: rgba(212, 185, 111, 0.22);
+
+  --header-overlay: rgba(12, 21, 16, 0.60);
+
+  --status-info: #d6c6a8;
+  --status-error: #f0b5a5;
+  --status-error-bg: #382923;
+  --status-error-border: #916a5e;
+}

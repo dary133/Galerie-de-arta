@@ -83,6 +83,20 @@
       "sold": false,
       "artwork_type": "Digital Art",
       "image": "/tablouri/beach.jpeg"
+    },
+    {
+      "id": 13,
+      "title": "Pink Panther",
+      "sold": false,
+      "artwork_type": "Painting",
+      "image": "/tablouri/pink_panther.png"
+    },
+    {
+      "id": 14,
+      "title": "Christmas Underwater",
+      "sold": false,
+      "artwork_type": "Painting",
+      "image": "/tablouri/christmas_underwater.png"
     }
   ]
 }

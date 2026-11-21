@@ -1,0 +1,75 @@
+/* Artwork detail page */
+
+.detail {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 30px;
+
+  background: var(--input-bg);
+  border: 2px solid var(--detail-card-border);
+  border-radius: 16px;
+
+  box-shadow: 0 0 18px var(--add-button-glow);
+}
+/* Back to gallery button */
+.back {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 12px 24px;
+
+  background: var(--detail-button-bg);
+  color: var(--gold-light);
+  border: 1px solid var(--add-button-border);
+  border-radius: 10px;
+
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.back:hover {
+  background: var(--detail-button-hover);
+  color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px var(--add-button-glow);
+}
+
+.back:focus-visible {
+  outline: 2px solid var(--add-button-border);
+  outline-offset: 3px;
+}
+
+.title {
+  margin-bottom: 24px;
+  color: var(--gold-light);
+  text-align: center;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  max-height: 550px;
+  margin: 0 auto 25px;
+  object-fit: contain;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 12px 24px;
+  margin: 0;
+}
+
+.fields dt {
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.fields dd {
+  margin: 0;
+}

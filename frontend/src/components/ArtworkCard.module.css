@@ -1,0 +1,278 @@
+
+/* Artwork card */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 20px;
+
+  width: 100%;
+  max-width: 425px;
+  min-width: 0;
+  min-height: 410px;
+  margin: 0 auto;
+  padding: 18px;
+
+  border: 1px solid var(--item-border);
+  border-radius: 15px;
+  background: var(--item-bg);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+
+  box-shadow:
+    0 12px 24px var(--shadow),
+    0 0 8px var(--glow);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Original card hover */
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--beige-soft);
+  background: var(--item-hover-bg);
+
+  box-shadow:
+    0 20px 36px var(--shadow-strong),
+    0 0 14px var(--glow),
+    0 0 24px var(--glow-strong);
+}
+
+/* Artwork content */
+
+.card :global(.artwork-content) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 20px;
+}
+
+/* Original golden artwork frame */
+
+.imageLink {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  max-width: 380px;
+  height: 380px;
+  margin: 0 auto;
+  padding: 12px;
+
+  box-sizing: border-box;
+  background: var(--item-bg);
+
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  overflow: hidden;
+
+  cursor: pointer;
+  text-decoration: none;
+
+  box-shadow: 0 0 10px var(--glow);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Original frame hover */
+
+.imageLink:hover {
+  box-shadow: 0 0 18px var(--glow-strong);
+}
+
+.imageLink:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* Keep artwork proportions */
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+
+  object-fit: contain;
+  object-position: center;
+
+  background: var(--transparent);
+  border: none;
+  border-radius: 4px;
+  box-shadow: none;
+  transform: none;
+}
+
+.imageLink:hover .image {
+  transform: none;
+}
+
+/* Artwork information */
+
+.card :global(.artwork-info) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* Original golden title */
+
+.card :global(.artwork-info h3) {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gold-light);
+
+  text-shadow:
+    0 0 4px var(--text-glow),
+    0 0 10px var(--text-glow);
+}
+
+/* Clickable artwork title */
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.titleLink:hover {
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Checkbox and title */
+
+.card :global(.artwork-toggle) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.card :global(.artwork-toggle input[type="checkbox"]) {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Artwork type badges */
+
+.card :global(.badge) {
+  display: inline-block;
+  width: fit-content;
+  padding: 5px 11px;
+  border-radius: 999px;
+
+  font-size: 0.8rem;
+  color: var(--badge-text);
+  text-shadow: 0 0 4px var(--badge-shadow);
+}
+
+.card :global(.badge-painting) {
+  background: var(--painting);
+}
+
+.card :global(.badge-illustration) {
+  background: var(--illustration);
+}
+
+.card :global(.badge-digital) {
+  background: var(--digital);
+}
+
+/* Sold artwork */
+
+.card.done {
+  opacity: 0.78;
+}
+
+.card.done :global(.artwork-info h3) {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* Artwork actions */
+
+.card :global(.artwork-actions) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Original artwork status */
+
+.card :global(.artwork-actions .status) {
+  font-weight: bold;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+/* Original Delete button */
+
+.card :global(.btn-danger) {
+  padding: 10px 20px;
+
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--transparent);
+  color: var(--accent);
+
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Original Delete hover */
+
+.card :global(.btn-danger):hover {
+  background: var(--accent);
+  color: var(--button-text);
+  box-shadow: 0 0 12px var(--glow);
+}
+
+.card :global(.btn-danger):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .card {
+    max-width: 100%;
+  }
+
+  .imageLink {
+    height: 340px;
+  }
+
+  .card :global(.artwork-actions) {
+    flex-wrap: wrap;
+  }
+
+  .card :global(.btn-danger) {
+    padding: 8px 14px;
+  }
+}

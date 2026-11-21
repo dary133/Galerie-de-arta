@@ -1,0 +1,102 @@
+/* Add artwork form */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Form labels */
+
+.form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* Form inputs */
+
+.form input,
+.form select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+/* Add artwork button */
+
+.form button {
+  width: 100%;
+  padding: 14px 20px;
+
+  border: 2px solid var(--add-button-border);
+  border-radius: 12px;
+
+  background: var(--add-button-bg);
+  color: var(--add-button-text);
+
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  box-shadow: 0 0 8px var(--add-button-glow);
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Button hover */
+
+.form button:hover:not(:disabled) {
+  background: var(--add-button-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px var(--add-button-glow);
+}
+
+/* Saving state */
+
+.form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Invalid title */
+
+.form input[aria-invalid="true"] {
+  border-width: 2px;
+  border-color: var(--status-error-border);
+}
+
+/* Form validation message */
+
+.form .error {
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+
+  background: var(--input-bg);
+  color: var(--gold-light);
+
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--add-button-bg);
+  border-radius: 8px;
+
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+
+  box-shadow: none;
+  text-shadow: none;
+}

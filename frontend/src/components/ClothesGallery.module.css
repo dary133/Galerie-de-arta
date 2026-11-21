@@ -1,0 +1,85 @@
+/* Painting on clothes */
+
+.description {
+  margin: 0 0 30px;
+  color: var(--beige-soft);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Clothes video gallery */
+
+.videoList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 300px));
+  justify-content: center;
+  gap: 25px;
+}
+
+/* Video cards */
+
+.videoCard {
+  padding: 18px;
+  background: var(--item-bg);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  text-align: center;
+
+  box-shadow:
+    0 12px 24px var(--shadow),
+    0 0 8px var(--glow);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.videoCard:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+
+  box-shadow:
+    0 16px 30px var(--shadow),
+    0 0 18px var(--glow-strong);
+}
+
+/* Clothes video */
+
+.videoCard video {
+  display: block;
+  width: 100%;
+  max-height: 450px;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+
+  background: var(--dark-green);
+  border: 2px solid var(--artwork-frame-gold);
+  border-radius: 10px;
+
+  box-shadow: 0 0 8px var(--artwork-frame-shadow);
+}
+
+/* Video title */
+
+.videoCard h3 {
+  margin: 16px 0 5px;
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-shadow: 0 0 8px var(--text-glow);
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+  .videoList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .videoCard {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}

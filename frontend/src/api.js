@@ -46,3 +46,7 @@ export function deleteArtwork(id) {
     method: "DELETE"
   });
 }
+// Fetch a single artwork by ID
+export function fetchArtwork(id) {
+  return request(`/artworks/${id}`);
+}

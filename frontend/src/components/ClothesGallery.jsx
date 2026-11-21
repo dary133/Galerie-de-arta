@@ -1,3 +1,4 @@
+import styles from "./ClothesGallery.module.css";
 
 const CLOTHES_VIDEOS = [
   {
@@ -17,14 +18,14 @@ export default function ClothesGallery() {
     <section id="clothes" className="panel">
       <h2>Painting on Clothes</h2>
 
-      <p className="clothes-description">
+      <p className={styles.description}>
         Discover wearable art through hand-painted
         clothing and creative designs.
       </p>
 
-      <div className="clothes-video-list">
+      <div className={styles.videoList}>
         {CLOTHES_VIDEOS.map((item) => (
-          <div className="clothes-video-card" key={item.id}>
+          <div className={styles.videoCard} key={item.id}>
             <video
               controls
               playsInline

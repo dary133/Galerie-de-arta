@@ -25,7 +25,8 @@ These are the intended sample records for the gallery. Stage 2 represents artwor
 
 ### React gallery
 
-The React application initially displays 12 artworks, of which 11 are available and one is sold. The artwork collection contains Sunset Landscape, Silent Forest, Abstract Flowers, Pink Blossoms, Forgotten Knight, Panther, Gold Panther, Tropical Bloom, Whispering Woods, Mythical Forest, Sakura Mountain and Coastal Path. The initial artwork data is defined in `frontend/src/App.jsx`.
+The React application displays artworks loaded from a REST API using json-server. The initial collection includes 12 artworks, with additional artworks added for Stage 6.
+Artwork data is stored in `frontend/db.json` instead of being hardcoded in `App.jsx`. The application supports adding artworks, changing their Sold/Available status and deleting them. These changes are saved through the API and remain after refreshing the page.
 
 ## How to run
 
@@ -33,17 +34,44 @@ The React application initially displays 12 artworks, of which 11 are available 
 
 Open `mockup/index.html` in a browser. Stage 2 JavaScript results and validation messages can be viewed in the browser developer console (F12). The mockup's Add artwork form is visual only; the data addition function is demonstrated separately in JavaScript.
 
-### React application (Stages 3–5)
+### React application (Stages 3–7)
 
-From the project root, run:
+The React application uses Vite and React, with artwork data stored in `frontend/db.json` and managed through a mock REST API using `json-server`.
+
+From the project root, install the dependencies:
 
 ```bash
 cd frontend
 npm install
+```
+
+To run the application, open two terminals.
+
+**Terminal 1 - Start the API:**
+
+```bash
+cd frontend
+npm run api
+```
+
+The API runs at `http://localhost:3001/artworks`.
+
+**Terminal 2 - Start React:**
+
+```bash
+cd frontend
 npm run dev
 ```
 
-Open the URL provided by Vite (usually `http://localhost:5173/`). The production build command is `npm run build`, executed from `frontend/`.
+Open `http://localhost:5173/` in the browser.
+
+The API address is configured using `VITE_API_URL`, as documented in `frontend/.env.example`.
+
+To create a production build, run:
+
+```bash
+npm run build
+```
 
 ## Stage 1: static mockup
 
@@ -69,6 +97,136 @@ Additional interface features include filters for Painting, Illustration and Dig
 
 Artwork state and theme selection are not saved permanently and return to their initial values after a page refresh. The React gallery does not yet include the Add artwork form.
 
+## Stage 6: data from a mock API
+
+In Stage 6, artwork data was moved from the React application to `frontend/db.json`.
+
+A mock REST API was created using `json-server`, running on port 3001. The React application retrieves artwork data using `fetch` and `useEffect`.
+
+API requests are managed in `frontend/src/api.js`, while the API address is configured through the `VITE_API_URL` environment variable.
+
+The application handles three states:
+
+- **Loading:** A message is displayed while waiting for the API response.
+- **Success:** The artworks retrieved from the server are displayed in the gallery.
+- **Error:** An error message is displayed if the API is unavailable.
+
+The initial artworks were transferred to `db.json`, together with additional records for testing the API.
+
+The API can be started using `npm run api`, while the React application runs separately using `npm run dev`.
+
+## Stage 7: form and validation
+
+In Stage 7, the Art Gallery application was extended with a functional Add artwork form.
+
+The form is implemented as a controlled React component using `useState`, `value` and `onChange`. Users can enter an artwork title, select its type and optionally provide an image path.
+
+Form validation prevents submitting an empty title and displays an error message without sending an API request.
+
+The application uses the REST API for all artwork operations:
+
+- **POST:** Add a new artwork.
+- **PATCH:** Update the Sold/Available status.
+- **DELETE:** Remove an artwork.
+
+Changes are saved in `db.json` and remain after refreshing the page.
+
+During submission, the button displays `Saving...` and is disabled to prevent duplicate requests. The form is cleared only after a successful save.
+
+If the API is unavailable, an error message is displayed and the entered form values are preserved.
+
+The project includes a `tw.json` configuration file in the repository root and the required `data-testid` attributes for automated testing.
+
+### Stage 7 testing
+
+The following tests were performed successfully:
+
+- Empty title validation displays an error.
+- Adding an artwork persists after refreshing the page.
+- Changing Sold/Available persists after refreshing.
+- Deleting an artwork persists after refreshing.
+- Stopping the API displays `Failed to fetch` without clearing the form.
+- Adding an artificial API delay displays `Saving...` and disables the submit button.
+
+## Stage 8: routing and CSS Modules
+
+In Stage 8, Art Gallery was extended with client-side navigation using React Router. `BrowserRouter`, `Routes`, `Route`, `Link`, `NavLink` and `Outlet` allow navigating without a full page reload.
+
+### Application routes
+
+- `/` - Home page with the artwork gallery and Painting on Clothes section.
+- `/artworks/:id` - Detail page for a selected artwork.
+- `/about` - About page describing the project.
+- `*` - Not Found page for unknown routes.
+
+### Shared layout and artwork details
+
+`Layout.jsx` contains the common header, navigation, theme toggle and footer. The active page is displayed through `Outlet`.
+
+Artwork images and titles link to the corresponding detail page. `ArtworkDetailPage.jsx` reads the artwork ID using `useParams` and requests that artwork from the REST API using `fetchArtwork(id)` in `frontend/src/api.js`.
+
+The detail page displays the artwork title, image, type and Sold/Available status.
+
+Loading and error states are handled, including requests for artworks that do not exist.
+
+The Back to Gallery link returns to the main gallery.
+
+### Styling and functionality
+
+Component and page styles were organized into CSS Modules, including:
+
+- `Layout.module.css`
+- `ArtworkCard.module.css`
+- `ArtworkList.module.css`
+- `ArtworkForm.module.css`
+- `GalleryPage.module.css`
+- `ArtworkDetailPage.module.css`
+- `AboutPage.module.css`
+- `NotFoundPage.module.css`
+- `ClothesGallery.module.css`
+
+The global `frontend/src/index.css` keeps CSS variables and shared styles.
+
+The design retains:
+
+- Dark green, brown, beige and gold color palette.
+- Light and dark themes.
+- Responsive artwork gallery with two columns on desktop.
+- Artwork images displayed without cropping.
+- Artwork type filters and title search.
+- Painting on Clothes video section.
+- Hover effects and keyboard focus styles.
+
+The gallery continues to support API-based operations introduced in Stage 7:
+
+- Adding new artworks.
+- Changing Sold/Available status.
+- Deleting artworks.
+- Saving changes through the REST API.
+- Preserving changes after refreshing the page.
+
+### Stage 8 verification
+
+The production build was verified successfully using:
+
+```bash
+npm run build
+```
+
+The application includes the required `data-testid` attributes for navigation, artwork links, detail pages and the Not Found page.
+
+The final manual verification includes:
+
+- Navigating between Home, Gallery, Clothes and About.
+- Opening an artwork detail page.
+- Refreshing an artwork detail page.
+- Displaying an error for a missing artwork.
+- Displaying the Not Found page for an unknown route.
+- Returning to the gallery using Back to Gallery.
+- Checking the existing artwork CRUD functionality.
+- Checking the responsive layout and both themes.
+
+
 ## AI usage
 
 | Tool | Used for |
@@ -78,12 +236,18 @@ Artwork state and theme selection are not saved permanently and return to their 
 | ChatGPT | Understanding Vite and React, project organization and rendering formatted JSON in Stage 3 |
 | ChatGPT | Understanding components, props, `map()`, unique keys and conditional rendering in Stage 4 |
 | ChatGPT | Understanding `useState`, event handlers, theme switching, artwork search, image presentation and transparent backgrounds in Stage 5 |
+| ChatGPT | Understanding REST APIs, json-server, fetch, useEffect, loading states, error handling and environment variables in Stage 6 |
+| ChatGPT | Understanding controlled forms, input validation, POST/PATCH/DELETE requests, asynchronous saving and error in Stage 7 |
+| ChatGPT | Understanding React Router, dynamic detail pages, `useParams`, navigation, shared layout and CSS Modules in Stage 8 |
 
-Detailed AI logs are available in `ai-log/etapa-01.md`, `ai-log/etapa-02.md`, `ai-log/etapa-03.md`, `ai-log/etapa-04.md` and `ai-log/etapa-05.md`.
+Detailed AI logs are available in `ai-log/etapa-01.md`, `ai-log/etapa-02.md`, `ai-log/etapa-03.md`, `ai-log/etapa-04.md`, `ai-log/etapa-05.md`, `ai-log/etapa-06.md`, `ai-log/etapa-07.md`and `ai-log/etapa-08.md`.
 
 ## Verification checklists
 
 The tables document the requirements for Stages 1–5. Each row identifies the corresponding implementation or documentation and a method for verifying it.
+
+Checklist permalinks for Stages 6–8 will be added after the updated code is committed to GitHub.
+
 
 ### Stage 1 checklist
 
@@ -154,4 +318,6 @@ The tables document the requirements for Stages 1–5. Each row identifies the c
 - [x] Stage 3: Vite and React project
 - [x] Stage 4: components rendered from data
 - [x] Stage 5: local state and events
-- [ ] Stage 6: loading data from a mock API
+- [x] Stage 6: data from a mock API
+- [x] Stage 7: form and validation
+- [x] Stage 8: routing and detail page
