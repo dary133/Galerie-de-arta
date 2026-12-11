@@ -25,53 +25,9 @@ These are the intended sample records for the gallery. Stage 2 represents artwor
 
 ### React gallery
 
-The React application displays artworks loaded from a REST API using json-server. The initial collection includes 12 artworks, with additional artworks added for Stage 6.
-Artwork data is stored in `frontend/db.json` instead of being hardcoded in `App.jsx`. The application supports adding artworks, changing their Sold/Available status and deleting them. These changes are saved through the API and remain after refreshing the page.
-
-## How to run
-
-### HTML/CSS and JavaScript mockup (Stages 1–2)
-
-Open `mockup/index.html` in a browser. Stage 2 JavaScript results and validation messages can be viewed in the browser developer console (F12). The mockup's Add artwork form is visual only; the data addition function is demonstrated separately in JavaScript.
-
-### React application (Stages 3–7)
-
-The React application uses Vite and React, with artwork data stored in `frontend/db.json` and managed through a mock REST API using `json-server`.
-
-From the project root, install the dependencies:
-
-```bash
-cd frontend
-npm install
-```
-
-To run the application, open two terminals.
-
-**Terminal 1 - Start the API:**
-
-```bash
-cd frontend
-npm run api
-```
-
-The API runs at `http://localhost:3001/artworks`.
-
-**Terminal 2 - Start React:**
-
-```bash
-cd frontend
-npm run dev
-```
-
-Open `http://localhost:5173/` in the browser.
-
-The API address is configured using `VITE_API_URL`, as documented in `frontend/.env.example`.
-
-To create a production build, run:
-
-```bash
-npm run build
-```
+The React application displays artworks loaded from a custom REST API built with Node.js and Express. The initial collection includes 14 artworks.
+Artwork data is stored in the backend server's memory. The application supports adding artworks, changing their Sold/Available status and deleting them.
+Changes remain after refreshing the page but reset when the backend server is restarted.
 
 ## Stage 1: static mockup
 
@@ -154,7 +110,10 @@ In Stage 8, Art Gallery was extended with client-side navigation using React Rou
 
 ### Application routes
 
-- `/` - Home page with the artwork gallery and Painting on Clothes section.
+- `/home` - Home page with featured artworks and Explore More button.
+- `/` - Complete artwork gallery and Add artwork form.
+- `/gallery` - Redirects to the main gallery.
+- `/clothes` - Wearable Art and hand-painted clothing.
 - `/artworks/:id` - Detail page for a selected artwork.
 - `/about` - About page describing the project.
 - `*` - Not Found page for unknown routes.
@@ -226,6 +185,78 @@ The final manual verification includes:
 - Checking the existing artwork CRUD functionality.
 - Checking the responsive layout and both themes.
 
+## Stage 9: own backend with Express
+
+The json-server mock API was replaced with a custom REST API
+built using Node.js and Express.
+
+Implemented features:
+- REST endpoints for listing, retrieving, adding, updating
+  and deleting artworks.
+- Server-side validation of artwork data.
+- Appropriate HTTP status codes and error messages.
+- Centralized error handling.
+- CORS configuration for frontend-backend communication.
+- Health check endpoint at `/health`.
+- Removal of json-server and db.json.
+- Improved navigation between Home, Gallery, Clothes and About.
+
+Artwork data is stored in memory and resets when the backend
+server is restarted. Database persistence will be implemented
+in Stage 10.
+
+
+## How to run
+
+### HTML/CSS and JavaScript mockup (Stages 1–2)
+
+Open `mockup/index.html` in a browser. JavaScript results and validation messages can be viewed in the browser developer console (F12).
+
+### Backend
+
+Open a terminal from the project root:
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+The API runs at `http://localhost:3001`.
+
+### Frontend
+
+Open a second terminal from the project root:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` in the browser.
+
+The API address is configured using `VITE_API_URL`, as documented in `frontend/.env.example`.
+
+### Production build
+
+From the frontend directory:
+
+```bash
+npm run build
+```
+
+### API endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Check API status |
+| GET | `/artworks` | Get all artworks |
+| GET | `/artworks/:id` | Get artwork details |
+| POST | `/artworks` | Create an artwork |
+| PATCH | `/artworks/:id` | Update an artwork |
+| DELETE | `/artworks/:id` | Delete an artwork |
+
 
 ## AI usage
 
@@ -239,14 +270,15 @@ The final manual verification includes:
 | ChatGPT | Understanding REST APIs, json-server, fetch, useEffect, loading states, error handling and environment variables in Stage 6 |
 | ChatGPT | Understanding controlled forms, input validation, POST/PATCH/DELETE requests, asynchronous saving and error in Stage 7 |
 | ChatGPT | Understanding React Router, dynamic detail pages, `useParams`, navigation, shared layout and CSS Modules in Stage 8 |
+| ChatGPT | Understanding Node.js, Express, REST routes, server-side validation, HTTP status codes, CORS and API testing with curl in Stage 9 |
 
-Detailed AI logs are available in `ai-log/etapa-01.md`, `ai-log/etapa-02.md`, `ai-log/etapa-03.md`, `ai-log/etapa-04.md`, `ai-log/etapa-05.md`, `ai-log/etapa-06.md`, `ai-log/etapa-07.md`and `ai-log/etapa-08.md`.
+Detailed AI logs are available in `ai-log/etapa-01.md`, `ai-log/etapa-02.md`, `ai-log/etapa-03.md`, `ai-log/etapa-04.md`, `ai-log/etapa-05.md`, `ai-log/etapa-06.md`, `ai-log/etapa-07.md`, `ai-log/etapa-08.md` and `ai-log/etapa-09.md`.
 
 ## Verification checklists
 
-The tables document the requirements for Stages 1–5. Each row identifies the corresponding implementation or documentation and a method for verifying it.
+The tables document the requirements for Stages 1–8. Each row identifies the corresponding implementation or documentation and a method for verifying it.
 
-Checklist permalinks for Stages 6–8 will be added after the updated code is committed to GitHub.
+Stage 9 verification permalinks will be added after the implementation is committed to GitHub.
 
 
 ### Stage 1 checklist
@@ -360,3 +392,6 @@ Checklist permalinks for Stages 6–8 will be added after the updated code is co
 - [x] Stage 6: data from a mock API
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
+- [x] Stage 9: own backend with Express
+- [ ] Stage 10: MariaDB and full CRUD
+- [ ] Stage 11: authentication with JWT

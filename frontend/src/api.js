@@ -1,8 +1,6 @@
-// API address
 export const API_URL =
   import.meta.env.VITE_API_URL ?? "http://localhost:3001";
 
-// Handle HTTP requests
 async function request(path, options = {}) {
   const res = await fetch(`${API_URL}${path}`, {
     ...options,
@@ -13,7 +11,11 @@ async function request(path, options = {}) {
   });
 
   if (!res.ok) {
-    throw new Error(`Server error: ${res.status}`);
+    const body = await res.json().catch(() => ({}));
+
+    throw new Error(
+      body.error || `Server error: ${res.status}`
+    );
   }
 
   return res.status === 204 ? null : res.json();
@@ -24,7 +26,7 @@ export function fetchArtworks() {
   return request("/artworks");
 }
 
-// Add a new artwork
+// Create artwork
 export function createArtwork(artwork) {
   return request("/artworks", {
     method: "POST",
@@ -32,7 +34,7 @@ export function createArtwork(artwork) {
   });
 }
 
-// Update an artwork
+// Update artwork
 export function updateArtwork(id, changes) {
   return request(`/artworks/${id}`, {
     method: "PATCH",
@@ -40,13 +42,14 @@ export function updateArtwork(id, changes) {
   });
 }
 
-// Delete an artwork
+// Delete artwork
 export function deleteArtwork(id) {
   return request(`/artworks/${id}`, {
     method: "DELETE"
   });
 }
-// Fetch a single artwork by ID
+
+// Get artwork details
 export function fetchArtwork(id) {
   return request(`/artworks/${id}`);
 }

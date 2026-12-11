@@ -1,5 +1,6 @@
+
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import styles from "./Layout.module.css";
 
 function initialTheme() {
@@ -16,7 +17,7 @@ function initialTheme() {
 
 export default function Layout() {
   const [theme, setTheme] = useState(initialTheme);
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
 
   function handleTheme() {
     const nextTheme = theme === "dark" ? "light" : "dark";
@@ -25,27 +26,15 @@ export default function Layout() {
     document.documentElement.dataset.theme = nextTheme;
   }
 
-  // Navigate to sections without reloading the page
+  // Scroll to top when changing pages
   useEffect(() => {
-    if (!hash) {
-      window.scrollTo(0, 0);
-      return;
-    }
-
-    const frame = window.requestAnimationFrame(() => {
-      const target = document.getElementById(hash.slice(1));
-
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
-      }
-    });
-
-    return () => window.cancelAnimationFrame(frame);
-  }, [pathname, hash]);
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <>
       <header id="home" className={styles.header}>
+
         {/* Theme button */}
         <button
           type="button"
@@ -59,39 +48,38 @@ export default function Layout() {
         {/* Navigation */}
         <nav className={styles.nav} data-testid="nav">
           <NavLink
-            to="/"
+            to="/home"
             end
             className={({ isActive }) =>
-              isActive && !hash ? styles.activeLink : ""
+              isActive ? styles.activeLink : ""
             }
           >
             Home
           </NavLink>
 
-          <Link
-            to="/#gallery"
-            className={
-              pathname === "/" && hash === "#gallery"
-                ? styles.activeLink
-                : ""
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              isActive ? styles.activeLink : ""
             }
           >
             Gallery
-          </Link>
+          </NavLink>
 
-          <Link
-            to="/#clothes"
-            className={
-              pathname === "/" && hash === "#clothes"
-                ? styles.activeLink
-                : ""
+          <NavLink
+            to="/clothes"
+            end
+            className={({ isActive }) =>
+              isActive ? styles.activeLink : ""
             }
           >
             Clothes
-          </Link>
+          </NavLink>
 
           <NavLink
             to="/about"
+            end
             className={({ isActive }) =>
               isActive ? styles.activeLink : ""
             }
