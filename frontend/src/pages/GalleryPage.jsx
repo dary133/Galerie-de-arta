@@ -1,8 +1,8 @@
+
 import { useEffect, useState } from "react";
 
 import ArtworkList from "../components/ArtworkList.jsx";
 import ArtworkForm from "../components/ArtworkForm.jsx";
-import ClothesGallery from "../components/ClothesGallery.jsx";
 
 import { ARTWORK_FILTERS } from "../constants.js";
 
@@ -10,6 +10,7 @@ import {
   createArtwork,
   deleteArtwork,
   fetchArtworks,
+  fetchCategories,
   updateArtwork
 } from "../api.js";
 
@@ -17,6 +18,7 @@ import styles from "./GalleryPage.module.css";
 
 export default function GalleryPage() {
   const [artworks, setArtworks] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -25,16 +27,20 @@ export default function GalleryPage() {
   const [showAllSuggestions, setShowAllSuggestions] = useState(false);
   const [typeFilter, setTypeFilter] = useState("All");
 
-  // Load artworks from API
+  // Load artworks and categories from API
   useEffect(() => {
     let ignore = false;
 
     async function loadArtworks() {
       try {
-        const data = await fetchArtworks();
+        const [artworkData, categoryData] = await Promise.all([
+          fetchArtworks(),
+          fetchCategories()
+        ]);
 
         if (!ignore) {
-          setArtworks(data);
+          setArtworks(artworkData);
+          setCategories(categoryData);
         }
       } catch (err) {
         if (!ignore) {
@@ -148,7 +154,10 @@ export default function GalleryPage() {
         <section className={`panel ${styles.formPanel}`}>
           <h2>Add artwork</h2>
 
-          <ArtworkForm onAdd={handleAdd} />
+          <ArtworkForm
+            categories={categories}
+            onSubmit={handleAdd}
+          />
         </section>
 
         {/* Artwork gallery panel */}
@@ -305,9 +314,6 @@ export default function GalleryPage() {
           </div>
         </section>
       </div>
-
-      {/* Painting on clothes */}
-      <ClothesGallery />
 
       {/* Back to top */}
       <a href="#home" className={styles.backToTop}>

@@ -1,14 +1,86 @@
-import { useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import { ARTWORK_TYPES } from "../constants.js";
+import { uploadImage, getArtworkImageUrl } from "../api.js";
 import styles from "./ArtworkForm.module.css";
 
-export default function ArtworkForm({ onAdd }) {
-  const [title, setTitle] = useState("");
-  const [artworkType, setArtworkType] = useState("Painting");
-  const [image, setImage] = useState("");
+const EMPTY_ARTWORK = {
+  title: "",
+  artwork_type: "Painting",
+  image: "",
+  categorie_id: null,
+  sold: false
+};
+
+export default function ArtworkForm({
+  categories = [],
+  initial = EMPTY_ARTWORK,
+  onSubmit,
+  onAdd,
+  submitLabel = "Add artwork",
+  resetAfterSave = true,
+  showStatus = false
+}) {
+  const [title, setTitle] = useState(initial.title);
+  const [artworkType, setArtworkType] = useState(initial.artwork_type);
+  const [image, setImage] = useState(initial.image ?? "");
+  const [categoryId, setCategoryId] = useState(initial.categorie_id ?? null);
+  const [sold, setSold] = useState(Boolean(initial.sold));
+
+  const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
+  const fileInput = useRef(null);
+
+  // Preview selected image
+  useEffect(() => {
+    if (!file) {
+      setPreview("");
+      return;
+    }
+
+    const url = URL.createObjectURL(file);
+
+    setPreview(url);
+
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+
+  // Select an image from the computer
+  function handleImageChange(event) {
+    const selectedFile = event.target.files?.[0];
+
+    setFile(null);
+    setError("");
+
+    if (!selectedFile) {
+      return;
+    }
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+    if (!allowedTypes.includes(selectedFile.type)) {
+      setError("Only JPG, PNG and WEBP images are allowed.");
+      event.target.value = "";
+      return;
+    }
+
+    if (selectedFile.size > 5 * 1024 * 1024) {
+      setError("Image must be smaller than 5 MB.");
+      event.target.value = "";
+      return;
+    }
+
+    setFile(selectedFile);
+  }
+
+  // Save artwork
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -28,17 +100,44 @@ export default function ArtworkForm({ onAdd }) {
     setSaving(true);
 
     try {
-      await onAdd({
+      let imagePath = image.trim() || "/tablouri/sunset.png";
+
+      // Upload selected image
+      if (file) {
+        imagePath = await uploadImage(file);
+
+        setImage(imagePath);
+        setFile(null);
+
+        if (fileInput.current) {
+          fileInput.current.value = "";
+        }
+      }
+
+      const saveArtwork = onSubmit ?? onAdd;
+
+      await saveArtwork({
         title: cleanTitle,
-        sold: false,
+        sold,
         artwork_type: artworkType,
-        image: image.trim() || "/tablouri/sunset.png"
+        image: imagePath,
+        categorie_id: categoryId
       });
 
       // Reset form after successful saving
-      setTitle("");
-      setArtworkType("Painting");
-      setImage("");
+      if (resetAfterSave) {
+        setTitle(EMPTY_ARTWORK.title);
+        setArtworkType(EMPTY_ARTWORK.artwork_type);
+        setImage(EMPTY_ARTWORK.image);
+        setCategoryId(EMPTY_ARTWORK.categorie_id);
+        setSold(EMPTY_ARTWORK.sold);
+        setFile(null);
+        setPreview("");
+
+        if (fileInput.current) {
+          fileInput.current.value = "";
+        }
+      }
     } catch (err) {
       setError(err.message || "Could not save artwork.");
     } finally {
@@ -71,12 +170,6 @@ export default function ArtworkForm({ onAdd }) {
         data-testid="form-title"
       />
 
-      {error && (
-        <p className={styles.error} data-testid="form-error">
-          {error}
-        </p>
-      )}
-
       <label htmlFor="artwork-type">
         Artwork type
       </label>
@@ -84,7 +177,9 @@ export default function ArtworkForm({ onAdd }) {
       <select
         id="artwork-type"
         value={artworkType}
-        onChange={(event) => setArtworkType(event.target.value)}
+        onChange={(event) =>
+          setArtworkType(event.target.value)
+        }
         data-testid="form-artwork_type"
       >
         {ARTWORK_TYPES.map((type) => (
@@ -94,8 +189,72 @@ export default function ArtworkForm({ onAdd }) {
         ))}
       </select>
 
+      <label htmlFor="artwork-category">
+        Category
+      </label>
+
+      <select
+        id="artwork-category"
+        value={categoryId ?? ""}
+        onChange={(event) =>
+          setCategoryId(
+            event.target.value === ""
+              ? null
+              : Number(event.target.value)
+          )
+        }
+        data-testid="form-categorie_id"
+      >
+        <option value="">No category</option>
+
+        {categories.map((category) => (
+          <option
+            key={category.id}
+            value={category.id}
+          >
+            {category.nume}
+          </option>
+        ))}
+      </select>
+
+      {/* Upload image */}
+      <label htmlFor="artwork-file">
+        Artwork image
+      </label>
+
+      <div className={styles.uploadBox}>
+        <input
+          ref={fileInput}
+          id="artwork-file"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          onChange={handleImageChange}
+          disabled={saving}
+          data-testid="form-image-upload"
+        />
+
+        <p className={styles.uploadHint}>
+          JPG, PNG or WEBP · Maximum 5 MB
+        </p>
+
+        {(preview || image) && (
+          <img
+            src={preview || getArtworkImageUrl(image)}
+            alt="Artwork preview"
+            className={styles.imagePreview}
+            onError={(event) => {
+              event.currentTarget.style.visibility = "hidden";
+            }}
+            onLoad={(event) => {
+              event.currentTarget.style.visibility = "visible";
+            }}
+          />
+        )}
+      </div>
+
+      {/* Alternative image path */}
       <label htmlFor="artwork-image">
-        Image path (optional)
+        Or enter an image path (optional)
       </label>
 
       <input
@@ -103,16 +262,44 @@ export default function ArtworkForm({ onAdd }) {
         type="text"
         placeholder="/tablouri/image.png"
         value={image}
-        onChange={(event) => setImage(event.target.value)}
+        disabled={Boolean(file) || saving}
+        onChange={(event) =>
+          setImage(event.target.value)
+        }
         data-testid="form-image"
       />
+
+      {/* Sold status */}
+      {showStatus && (
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={sold}
+            onChange={(event) =>
+              setSold(event.target.checked)
+            }
+            data-testid="form-sold"
+          />
+
+          Sold
+        </label>
+      )}
+
+      {error && (
+        <p
+          className={styles.error}
+          data-testid="form-error"
+        >
+          {error}
+        </p>
+      )}
 
       <button
         type="submit"
         disabled={saving}
         data-testid="form-submit"
       >
-        {saving ? "Saving..." : "Add artwork"}
+        {saving ? "Saving..." : submitLabel}
       </button>
     </form>
   );

@@ -1,116 +1,51 @@
 
 import { Router } from "express";
+import { pool } from "../db.js";
 import { parseId, validateArtwork } from "../validation.js";
 
 const router = Router();
 
-// Stage 9: artworks stored in memory
-let artworks = [
-  {
-    id: 1,
-    title: "Sunset Landscape",
-    sold: false,
-    artwork_type: "Painting",
-    image: "/tablouri/sunset.png"
-  },
-  {
-    id: 2,
-    title: "Silent Forest",
-    sold: true,
-    artwork_type: "Painting",
-    image: "/tablouri/forest.png"
-  },
-  {
-    id: 3,
-    title: "Abstract Flowers",
-    sold: false,
-    artwork_type: "Painting",
-    image: "/tablouri/flowers.png"
-  },
-  {
-    id: 4,
-    title: "Pink Blossoms",
-    sold: false,
-    artwork_type: "Painting",
-    image: "/tablouri/blossoms.png"
-  },
-  {
-    id: 5,
-    title: "Forgotten Knight",
-    sold: false,
-    artwork_type: "Painting",
-    image: "/tablouri/knight.png"
-  },
-  {
-    id: 6,
-    title: "Panther",
-    sold: false,
-    artwork_type: "Illustration",
-    image: "/tablouri/panther.png"
-  },
-  {
-    id: 7,
-    title: "Gold Panther",
-    sold: false,
-    artwork_type: "Painting",
-    image: "/tablouri/gold-panther.png"
-  },
-  {
-    id: 8,
-    title: "Tropical Bloom",
-    sold: false,
-    artwork_type: "Painting",
-    image: "/tablouri/bloom.png"
-  },
-  {
-    id: 9,
-    title: "Whispering Woods",
-    sold: false,
-    artwork_type: "Painting",
-    image: "/tablouri/woods.png"
-  },
-  {
-    id: 10,
-    title: "Mythical Forest",
-    sold: false,
-    artwork_type: "Digital Art",
-    image: "/tablouri/mythical.jpeg"
-  },
-  {
-    id: 11,
-    title: "Sakura Mountain",
-    sold: false,
-    artwork_type: "Digital Art",
-    image: "/tablouri/sakura.jpeg"
-  },
-  {
-    id: 12,
-    title: "Coastal Path",
-    sold: false,
-    artwork_type: "Digital Art",
-    image: "/tablouri/beach.jpeg"
-  },
-  {
-    id: 13,
-    title: "Pink Panther",
-    sold: false,
-    artwork_type: "Painting",
-    image: "/tablouri/pink_panther.png"
-  },
-  {
-    id: 14,
-    title: "Christmas Underwater",
-    sold: false,
-    artwork_type: "Painting",
-    image: "/tablouri/christmas_underwater.png"
-  }
-];
+// Stage 10: demo user
+const DEMO_USER_ID = 1;
 
-// Automatically calculate the next available ID
-let nextId = Math.max(0, ...artworks.map((item) => item.id)) + 1;
+// Select artworks together with category names
+const SELECT_ARTWORK = `
+  SELECT
+    a.id,
+    a.title,
+    a.sold,
+    a.artwork_type,
+    a.image,
+    a.categorie_id,
+    c.nume AS categorie_nume,
+    a.created_at
+  FROM artworks a
+  LEFT JOIN categories c ON c.id = a.categorie_id
+`;
 
-// Find artwork by ID
-function findArtworkIndex(req, res) {
+// Convert MariaDB boolean values
+function mapArtwork(row) {
+  return {
+    ...row,
+    sold: Boolean(row.sold)
+  };
+}
+
+// Get a single artwork from the database
+async function getArtwork(id, userId) {
+  const [rows] = await pool.query(
+    `${SELECT_ARTWORK}
+     WHERE a.id = ? AND a.user_id = ?`,
+    [id, userId]
+  );
+
+  return rows.length > 0
+    ? mapArtwork(rows[0])
+    : null;
+}
+
+// Validate ID and load artwork
+async function loadArtwork(req, res) {
   const id = parseId(req.params.id);
 
   if (id === null) {
@@ -118,38 +53,45 @@ function findArtworkIndex(req, res) {
       error: "Invalid ID"
     });
 
-    return -1;
+    return null;
   }
 
-  const index = artworks.findIndex(
-    (artwork) => artwork.id === id
-  );
+  const artwork = await getArtwork(id, DEMO_USER_ID);
 
-  if (index === -1) {
+  if (!artwork) {
     res.status(404).json({
       error: "Artwork not found"
     });
+
+    return null;
   }
 
-  return index;
+  return artwork;
 }
 
 // GET /artworks
-router.get("/", (req, res) => {
-  res.status(200).json(artworks);
+router.get("/", async (req, res) => {
+  const [rows] = await pool.query(
+    `${SELECT_ARTWORK}
+     WHERE a.user_id = ?
+     ORDER BY a.id ASC`,
+    [DEMO_USER_ID]
+  );
+
+  res.status(200).json(rows.map(mapArtwork));
 });
 
 // GET /artworks/:id
-router.get("/:id", (req, res) => {
-  const index = findArtworkIndex(req, res);
+router.get("/:id", async (req, res) => {
+  const artwork = await loadArtwork(req, res);
 
-  if (index === -1) return;
-
-  res.status(200).json(artworks[index]);
+  if (artwork) {
+    res.status(200).json(artwork);
+  }
 });
 
 // POST /artworks
-router.post("/", (req, res) => {
+router.post("/", async (req, res) => {
   const { errors, data } = validateArtwork(req.body ?? {});
 
   if (errors.length > 0) {
@@ -158,21 +100,33 @@ router.post("/", (req, res) => {
     });
   }
 
-  const artwork = {
-    id: nextId++,
-    ...data
-  };
+  const [result] = await pool.query(
+    `INSERT INTO artworks
+      (user_id, categorie_id, title, sold, artwork_type, image)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    [
+      DEMO_USER_ID,
+      data.categorie_id,
+      data.title,
+      data.sold,
+      data.artwork_type,
+      data.image
+    ]
+  );
 
-  artworks.push(artwork);
+  const artwork = await getArtwork(
+    result.insertId,
+    DEMO_USER_ID
+  );
 
   res.status(201).json(artwork);
 });
 
 // PATCH /artworks/:id
-router.patch("/:id", (req, res) => {
-  const index = findArtworkIndex(req, res);
+router.patch("/:id", async (req, res) => {
+  const artwork = await loadArtwork(req, res);
 
-  if (index === -1) return;
+  if (!artwork) return;
 
   const { errors, data } = validateArtwork(
     req.body ?? {},
@@ -185,21 +139,47 @@ router.patch("/:id", (req, res) => {
     });
   }
 
-  artworks[index] = {
-    ...artworks[index],
-    ...data
-  };
+  const columns = Object.keys(data);
 
-  res.status(200).json(artworks[index]);
+  if (columns.length === 0) {
+    return res.status(400).json({
+      error: "Nothing to update"
+    });
+  }
+
+  const set = columns
+    .map((column) => `${column} = ?`)
+    .join(", ");
+
+  await pool.query(
+    `UPDATE artworks
+     SET ${set}
+     WHERE id = ? AND user_id = ?`,
+    [
+      ...columns.map((column) => data[column]),
+      artwork.id,
+      DEMO_USER_ID
+    ]
+  );
+
+  const updatedArtwork = await getArtwork(
+    artwork.id,
+    DEMO_USER_ID
+  );
+
+  res.status(200).json(updatedArtwork);
 });
 
 // DELETE /artworks/:id
-router.delete("/:id", (req, res) => {
-  const index = findArtworkIndex(req, res);
+router.delete("/:id", async (req, res) => {
+  const artwork = await loadArtwork(req, res);
 
-  if (index === -1) return;
+  if (!artwork) return;
 
-  artworks.splice(index, 1);
+  await pool.query(
+    "DELETE FROM artworks WHERE id = ? AND user_id = ?",
+    [artwork.id, DEMO_USER_ID]
+  );
 
   res.status(204).end();
 });

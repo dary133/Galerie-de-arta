@@ -1,5 +1,7 @@
+
 import { Link } from "react-router-dom";
 import styles from "./ArtworkCard.module.css";
+import { getArtworkImageUrl } from "../api.js";
 
 export default function ArtworkCard({
   artwork,
@@ -26,23 +28,23 @@ export default function ArtworkCard({
           aria-label={`View details for ${artwork.title}`}
         >
           <img
-            src={artwork.image}
+            src={getArtworkImageUrl(artwork.image)}
             alt={artwork.title}
             className={`artwork-image ${styles.image}`}
           />
         </Link>
 
         <div className={`artwork-info ${styles.info}`}>
-          <h3 className={styles.heading}>
-            <div className={`artwork-toggle ${styles.toggle}`}>
-              <input
-                type="checkbox"
-                checked={artwork.sold}
-                onChange={() => onToggle(artwork.id)}
-                aria-label={`Mark ${artwork.title} as sold`}
-                data-testid="item-toggle"
-              />
+          <div className={`artwork-toggle ${styles.toggle}`}>
+            <input
+              type="checkbox"
+              checked={artwork.sold}
+              onChange={() => onToggle(artwork.id)}
+              aria-label={`Mark ${artwork.title} as sold`}
+              data-testid="item-toggle"
+            />
 
+            <h3 className={styles.heading}>
               <Link
                 to={`/artworks/${artwork.id}`}
                 className={styles.titleLink}
@@ -50,12 +52,21 @@ export default function ArtworkCard({
               >
                 {artwork.title}
               </Link>
-            </div>
-          </h3>
+            </h3>
+          </div>
 
-          <span className={`badge badge-${typeClass}`}>
-            {artwork.artwork_type}
-          </span>
+          {/* Artwork type and category */}
+          <div className={styles.labels}>
+            <span className={`badge badge-${typeClass}`}>
+              {artwork.artwork_type}
+            </span>
+
+            {artwork.categorie_nume && (
+              <span className={styles.category}>
+                {artwork.categorie_nume}
+              </span>
+            )}
+          </div>
         </div>
       </div>
 

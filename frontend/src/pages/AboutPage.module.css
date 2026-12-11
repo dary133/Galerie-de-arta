@@ -110,3 +110,100 @@
     grid-template-columns: 1fr;
   }
 }
+/* Stage 10: artwork editing */
+
+.editPanel {
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 20px;
+
+  background: var(--item-bg);
+  border: 1px solid var(--item-border);
+  border-radius: 12px;
+}
+
+.editPanel h3 {
+  margin-bottom: 20px;
+  color: var(--gold-light);
+}
+
+/* Artwork detail actions */
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* Action buttons */
+
+.editButton,
+.deleteButton,
+.cancelButton {
+  padding: 10px 24px;
+
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+
+  background: var(--transparent);
+  color: var(--gold-light);
+
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+/* Edit button */
+
+.editButton:hover {
+  background: var(--gold);
+  color: var(--button-text);
+  box-shadow: 0 0 12px var(--glow);
+}
+
+/* Delete button */
+
+.deleteButton {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.deleteButton:hover {
+  background: var(--accent);
+  color: var(--button-text);
+  box-shadow: 0 0 12px var(--glow);
+}
+
+/* Cancel button */
+
+.cancelButton {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.cancelButton:hover {
+  background: var(--item-hover-bg);
+}
+
+/* Disabled buttons */
+
+.editButton:disabled,
+.deleteButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Keyboard accessibility */
+
+.editButton:focus-visible,
+.deleteButton:focus-visible,
+.cancelButton:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}

@@ -1,9 +1,11 @@
 {
   "resource": "artworks",
+  "categories": "categories",
   "title": "title",
   "done": "sold",
   "sample": {
     "artwork_type": "Painting",
-    "image": "/tablouri/sunset.png"
+    "image": "/tablouri/sunset.png",
+    "categorie_id": 1
   }
 }

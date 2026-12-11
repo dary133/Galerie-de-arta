@@ -205,12 +205,44 @@ Artwork data is stored in memory and resets when the backend
 server is restarted. Database persistence will be implemented
 in Stage 10.
 
+## Stage 10: MariaDB and full CRUD
 
+The Art Gallery application now uses a MariaDB database running in Docker. Artwork data is stored permanently in a relational database instead of the server's memory.
+
+- Three database tables with primary and foreign keys.
+- Persistent data using Docker volumes.
+- Database connection using a connection pool.
+- Parameterized SQL queries to prevent SQL injection.
+- Artwork categories retrieved using LEFT JOIN.
+- Full CRUD operations: create, read, update and delete artworks.
+- Artwork editing directly from the detail page.
+- Reusable form for adding and editing artworks.
+- Server-side validation and database error handling.
+- Database configuration using environment variables.
 ## How to run
 
 ### HTML/CSS and JavaScript mockup (Stages 1–2)
 
 Open `mockup/index.html` in a browser. JavaScript results and validation messages can be viewed in the browser developer console (F12).
+
+### Database (MariaDB)
+
+Make sure Docker Desktop is installed and running.
+
+Open a terminal from the project root:
+
+```bash
+cp .env.example .env
+docker compose up -d
+```
+
+Check the database container status:
+
+```bash
+docker compose ps
+```
+
+The database schema and initial data are defined in `database/schema.sql`.
 
 ### Backend
 
@@ -219,8 +251,11 @@ Open a terminal from the project root:
 ```bash
 cd backend
 npm install
+cp .env.example .env
 npm run dev
 ```
+
+The database credentials in `backend/.env` must match the corresponding values in the root `.env` file.
 
 The API runs at `http://localhost:3001`.
 
@@ -246,6 +281,23 @@ From the frontend directory:
 npm run build
 ```
 
+### Database management
+
+Stop the database without deleting stored data:
+
+```bash
+docker compose down
+```
+
+Reset the database to its initial data:
+
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+Warning: resetting the database deletes all stored changes and restores the initial data from `database/schema.sql`.
+
 ### API endpoints
 
 | Method | Endpoint | Description |
@@ -256,7 +308,7 @@ npm run build
 | POST | `/artworks` | Create an artwork |
 | PATCH | `/artworks/:id` | Update an artwork |
 | DELETE | `/artworks/:id` | Delete an artwork |
-
+| GET | `/categories` | Get all artwork categories |
 
 ## AI usage
 
@@ -271,6 +323,7 @@ npm run build
 | ChatGPT | Understanding controlled forms, input validation, POST/PATCH/DELETE requests, asynchronous saving and error in Stage 7 |
 | ChatGPT | Understanding React Router, dynamic detail pages, `useParams`, navigation, shared layout and CSS Modules in Stage 8 |
 | ChatGPT | Understanding Node.js, Express, REST routes, server-side validation, HTTP status codes, CORS and API testing with curl in Stage 9 |
+| ChatGPT | Understanding MariaDB, Docker Compose, relational databases, primary and foreign keys, parameterized SQL queries, LEFT JOIN, data persistence and full CRUD operations in Stage 10 |
 
 Detailed AI logs are available in `ai-log/etapa-01.md`, `ai-log/etapa-02.md`, `ai-log/etapa-03.md`, `ai-log/etapa-04.md`, `ai-log/etapa-05.md`, `ai-log/etapa-06.md`, `ai-log/etapa-07.md`, `ai-log/etapa-08.md` and `ai-log/etapa-09.md`.
 
@@ -382,6 +435,17 @@ Stage 9 verification permalinks will be added after the implementation is commit
 | S8-R7 | README documents Stage 8 and the corresponding AI log is included | [README.md](https://github.com/dary133/Galerie-de-arta/blob/f05ca0ffc9b21db702e385117132b7175ab46060/README.md), [etapa-08.md](https://github.com/dary133/Galerie-de-arta/blob/f05ca0ffc9b21db702e385117132b7175ab46060/ai-log/etapa-08.md) | Read the Stage 8 documentation and AI log |
 | S8-R8 | Stage 8 implementation is published in Git history | [Stage 8 commit](https://github.com/dary133/Galerie-de-arta/commit/f05ca0ffc9b21db702e385117132b7175ab46060) | Inspect the commit and changed files |
 
+### Stage 9 checklist
+
+| ID | Requirement | Where (permalink) | How to check |
+|---|---|---|---|
+| S9-R1 | Express backend starts on port 3001 | [package.json](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/backend/package.json), [server.js](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/backend/src/server.js) | Run `npm run dev` in backend and open `/health` |
+| S9-R2 | All five REST routes return correct HTTP status codes | [artworks.js](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/backend/src/routes/artworks.js#L137-L205) | Test GET, POST, PATCH and DELETE requests using curl |
+| S9-R3 | Invalid data returns HTTP 400 with a clear error message | [validation.js](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/backend/src/validation.js#L9-L71), [artworks.js](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/backend/src/routes/artworks.js#L151-L169) | Send a POST request with an empty title |
+| S9-R4 | React application works with the Express backend and json-server is removed | [package.json](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/frontend/package.json), [api.js](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/frontend/src/api.js) | Start backend and frontend, then test adding, toggling and deleting artworks |
+| S9-R5 | CORS is configured and the browser console has no CORS errors | [app.js](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/backend/src/app.js) | Open the application and inspect the browser console |
+| S9-R6 | README contains Stage 9 documentation and the corresponding AI log | [README.md](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/README.md), [etapa-09.md](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/ai-log/etapa-09.md) | Read Stage 9 documentation and AI log |
+| S9-R7 | Stage 9 implementation is published in Git history | [Stage 9 commit](https://github.com/dary133/Galerie-de-arta/commit/c741513c20fd227ea33482436ddd8786dc65f4b9) | Inspect the commit history |
 ## Status
 
 - [x] Stage 1: static mockup

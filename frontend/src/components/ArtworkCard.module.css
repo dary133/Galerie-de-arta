@@ -276,3 +276,20 @@
     padding: 8px 14px;
   }
 }
+/* Stage 10: artwork category */
+
+.labels {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category {
+  display: inline-block;
+  padding: 5px 11px;
+  border: 1px solid var(--item-border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--gold-light);
+}

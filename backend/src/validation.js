@@ -1,3 +1,4 @@
+
 export const ARTWORK_TYPES = [
   "Painting",
   "Illustration",
@@ -67,6 +68,20 @@ export function validateArtwork(body, { partial = false } = {}) {
     data.image = "";
   }
 
+  // Validate category
+  if (!partial || body.categorie_id !== undefined) {
+    const categoryId = body.categorie_id ?? null;
+
+    if (
+      categoryId !== null &&
+      (!Number.isInteger(categoryId) || categoryId <= 0)
+    ) {
+      errors.push("Category ID must be a positive integer or null");
+    } else {
+      data.categorie_id = categoryId;
+    }
+  }
+
   return { errors, data };
 }
 
@@ -74,7 +89,7 @@ export function validateArtwork(body, { partial = false } = {}) {
 export function parseId(value) {
   const id = Number(value);
 
-  return Number.isInteger(id) && id > 0
+  return Number.isSafeInteger(id) && id > 0
     ? id
     : null;
 }

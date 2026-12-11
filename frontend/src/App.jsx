@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+
+import { Navigate, Route, Routes } from "react-router-dom";
 
 import Layout from "./components/Layout.jsx";
 import HomePage from "./pages/HomePage.jsx";
@@ -12,8 +13,8 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<GalleryPage />} />
         <Route path="/home" element={<HomePage />} />
+        <Route path="/" element={<GalleryPage />} />
         <Route path="/gallery" element={<Navigate to="/" replace />} />
         <Route path="/clothes" element={<ClothesPage />} />
         <Route path="/artworks/:id" element={<ArtworkDetailPage />} />
