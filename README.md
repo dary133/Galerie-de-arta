@@ -527,6 +527,20 @@ The tables document the requirements for each completed stage. Each row identifi
 | S10-R8 | README Stage 10 section and AI log | [README.md](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/README.md), [AI log](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/ai-log/etapa-10.md) | Read the documentation |
 | S10-R9 | Stage 10 commit pushed to GitHub | [Stage 10 commit](https://github.com/dary133/Galerie-de-arta/commit/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce) | Check the GitHub commit history |
 
+### Stage 11 checklist
+
+| ID | Requirement | Where (permalink) | How to check |
+|---|---|---|---|
+| S11-R1 | Registration creates a user account and stores the password only as a bcrypt hash | [auth.js](https://github.com/dary133/Galerie-de-arta/blob/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac/backend/src/routes/auth.js) | Register a new user and check parola_hash in the users table |
+| S11-R2 | Invalid login returns HTTP 401 with the same generic error message | [auth.js](https://github.com/dary133/Galerie-de-arta/blob/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac/backend/src/routes/auth.js) | Test login with an incorrect password and an unknown email |
+| S11-R3 | Protected routes return HTTP 401 without a valid JWT | [app.js](https://github.com/dary133/Galerie-de-arta/blob/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac/backend/src/app.js), [auth middleware](https://github.com/dary133/Galerie-de-arta/blob/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac/backend/src/middleware/auth.js) | Send a GET request to /artworks without a token and with an invalid token |
+| S11-R4 | Two artists see different lists containing only their own artworks | [artworks.js](https://github.com/dary133/Galerie-de-arta/blob/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac/backend/src/routes/artworks.js) | Log in with two different artist accounts and compare their personal artwork lists |
+| S11-R5 | Accessing another user's artwork through protected routes returns HTTP 404 on read, update and delete | [artworks.js](https://github.com/dary133/Galerie-de-arta/blob/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac/backend/src/routes/artworks.js) | Send GET, PATCH and DELETE requests using another artist's token and artwork ID |
+| S11-R6 | Artwork ownership is determined exclusively by req.user.id | [artworks.js](https://github.com/dary133/Galerie-de-arta/blob/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac/backend/src/routes/artworks.js) | Check req.user.id usage and verify that DEMO_USER_ID and req.body.user_id are not used |
+| S11-R7 | Refresh preserves the authenticated session and logout closes it | [AuthContext.jsx](https://github.com/dary133/Galerie-de-arta/blob/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac/frontend/src/auth/AuthContext.jsx), [ProtectedRoute.jsx](https://github.com/dary133/Galerie-de-arta/blob/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac/frontend/src/auth/ProtectedRoute.jsx), [Layout.jsx](https://github.com/dary133/Galerie-de-arta/blob/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac/frontend/src/components/Layout.jsx) | Log in, refresh the page, log out and try accessing a protected page |
+| S11-R8 | README contains Stage 11 documentation and the corresponding AI log | [README.md](https://github.com/dary133/Galerie-de-arta/blob/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac/README.md), [etapa-11.md](https://github.com/dary133/Galerie-de-arta/blob/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac/ai-log/etapa-11.md) | Read the documentation and AI log |
+| S11-R9 | Stage 11 implementation is published in Git history | [Stage 11 commit](https://github.com/dary133/Galerie-de-arta/commit/c3d71b7c8f405e01e83d519e4174e10c7fd3ebac) | Inspect the GitHub commit history |
+
 ## Status
 
 - [x] Stage 1: static mockup
