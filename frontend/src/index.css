@@ -316,3 +316,22 @@ body {
   --status-error-bg: #382923;
   --status-error-border: #916a5e;
 }
+/* Public Gallery - Artwork card colors */
+
+:root {
+  --public-art-card: #303930;
+  --public-art-image: #2f3b32;
+  --public-art-gold: #e5cb87;
+  --public-art-border: #d4b96f;
+  --public-art-muted: #cbbd98;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --public-art-card: #303930;
+    --public-art-image: #2f3b32;
+    --public-art-gold: #e5cb87;
+    --public-art-border: #d4b96f;
+    --public-art-muted: #cbbd98;
+  }
+}

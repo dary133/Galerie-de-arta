@@ -36,17 +36,30 @@ export default function ArtworkForm({
 
   // Preview selected image
   useEffect(() => {
-    if (!file) {
-      setPreview("");
-      return;
+  if (!file) {
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    setPreview(
+      typeof reader.result === "string"
+        ? reader.result
+        : ""
+    );
+  };
+
+  reader.readAsDataURL(file);
+
+  return () => {
+    reader.onload = null;
+
+    if (reader.readyState === FileReader.LOADING) {
+      reader.abort();
     }
-
-    const url = URL.createObjectURL(file);
-
-    setPreview(url);
-
-    return () => URL.revokeObjectURL(url);
-  }, [file]);
+  };
+}, [file]);
 
   // Select an image from the computer
   function handleImageChange(event) {

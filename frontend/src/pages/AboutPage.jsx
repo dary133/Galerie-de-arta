@@ -45,7 +45,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <Link to="/" className={styles.button}>
+        <Link to="/gallery" className={styles.button}>
           Explore Gallery
         </Link>
       </section>

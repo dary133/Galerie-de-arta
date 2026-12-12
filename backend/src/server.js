@@ -4,6 +4,11 @@ import app from "./app.js";
 import { pool } from "./db.js";
 
 const PORT = Number(process.env.PORT) || 3001;
+// Stage 11: validate the JWT secret
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+  console.error("JWT_SECRET is missing or too short (minimum 32 characters).");
+  process.exit(1);
+}
 
 // Check database connection
 try {

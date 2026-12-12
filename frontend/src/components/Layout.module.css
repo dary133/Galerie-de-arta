@@ -202,3 +202,154 @@
     font-size: 0.85rem;
   }
 }
+/* Stage 11: Authentication navigation */
+
+.user {
+  padding: 0 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.logout {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.logout:hover {
+  opacity: 0.75;
+}
+
+.logout:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .nav {
+    flex-wrap: wrap;
+  }
+
+  .user {
+    padding: 4px;
+  }
+}
+.logo {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: 6px;
+  text-align: center;
+  margin: 0;
+  color: var(--text);
+}
+/* Stage 11 - Account menu */
+
+.account {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  border-radius: 30px;
+  color: inherit;
+}
+
+.profile {
+  position: relative;
+}
+
+.profileButton {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.profileButton::-webkit-details-marker {
+  display: none;
+}
+
+.profileButton:hover {
+  opacity: 0.8;
+}
+
+.profile[open] .profileButton > svg:last-child {
+  transform: rotate(180deg);
+}
+
+.profileMenu {
+  position: absolute;
+  top: calc(100% + 20px);
+  right: 0;
+  min-width: 220px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--card, var(--bg));
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  z-index: 100;
+  text-align: left;
+}
+
+.profileMenu strong {
+  font-size: 1rem;
+}
+
+.profileEmail {
+  font-size: 0.8rem;
+  font-weight: 400;
+  opacity: 0.8;
+  overflow-wrap: anywhere;
+}
+
+.profileMenu hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 4px 0;
+}
+
+.profileLink {
+  display: block;
+  padding: 8px 0;
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.profileLink:hover {
+  text-decoration: underline;
+}
+
+.logoutIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 0 3px 12px;
+  background: transparent;
+  color: inherit;
+  border: none;
+  border-left: 1px solid currentColor;
+  cursor: pointer;
+}
+
+.logoutIcon:hover {
+  opacity: 0.65;
+}
+
+.profileButton:focus-visible,
+.logoutIcon:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}

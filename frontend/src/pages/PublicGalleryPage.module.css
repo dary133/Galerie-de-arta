@@ -1,0 +1,470 @@
+/* Public gallery */
+
+.gallery {
+  width: 100%;
+  padding: 45px 4%;
+  box-sizing: border-box;
+}
+
+.title {
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin: 0 0 16px;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+
+/* Search and filter toolbar */
+
+.toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto 25px;
+}
+
+.searchWrapper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  z-index: 20;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+}
+
+.searchBox svg {
+  flex-shrink: 0;
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  border: none;
+  outline: none;
+  font: inherit;
+}
+
+.searchBox input::placeholder {
+  color: inherit;
+  opacity: 0.65;
+}
+
+.searchBox:focus-within {
+  border-color: currentColor;
+}
+
+
+/* Search autocomplete */
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--public-art-card);
+  color: var(--public-art-gold);
+  border: 1px solid var(--public-art-border);
+  border-radius: 8px;
+
+  padding: 6px 0;
+  max-height: 260px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.suggestions a.suggestionItem,
+.suggestions a.suggestionItem:visited {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  width: 100%;
+  padding: 10px 16px;
+  box-sizing: border-box;
+
+  color: var(--public-art-gold);
+  background: transparent;
+
+  text-decoration: none;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.95rem;
+  font-weight: 400;
+
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.suggestionItem svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--public-art-muted);
+}
+
+.suggestionItem span {
+  color: inherit;
+}
+
+.suggestionItem strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+.suggestions a.suggestionItem:hover,
+.suggestions a.suggestionItem:focus-visible {
+  background: var(--public-art-image);
+  color: var(--public-art-gold);
+  text-decoration: none;
+}
+
+.suggestionItem:focus-visible {
+  outline: 1px solid var(--public-art-gold);
+  outline-offset: -2px;
+}
+
+
+/* Filter button */
+
+.filterButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.filterButton:hover {
+  opacity: 0.7;
+}
+
+
+/* Filter panel */
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  padding: 24px;
+  margin: 0 auto 30px;
+
+  background: var(--card, var(--bg));
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.filters select {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.clearButton {
+  grid-column: 1 / -1;
+  justify-self: end;
+  padding: 8px 18px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.clearButton:hover {
+  opacity: 0.7;
+}
+
+.results {
+  font-size: 0.9rem;
+  margin: 25px 0;
+  opacity: 0.8;
+}
+
+
+/* Artwork grid */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 260px), 1fr)
+  );
+  gap: 30px;
+}
+
+
+/* Artwork cards */
+
+.card {
+  display: flex;
+  flex-direction: column;
+
+  background: var(--public-art-card);
+  color: var(--public-art-gold);
+  border: 1px solid var(--public-art-border);
+  border-radius: 16px;
+
+  padding: 18px;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--public-art-gold);
+}
+
+
+/* Clickable cards */
+
+.artworkLink,
+.artworkLink:visited {
+  color: var(--public-art-gold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.artworkLink:hover {
+  color: var(--public-art-gold);
+  text-decoration: none;
+}
+
+.artworkLink:focus-visible {
+  outline: 2px solid var(--public-art-gold);
+  outline-offset: 4px;
+}
+
+
+/* Artwork images */
+
+.imageContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 320px;
+  padding: 24px;
+  box-sizing: border-box;
+
+  background: var(--public-art-image);
+  border: 2px solid var(--public-art-border);
+  border-radius: 12px;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+
+/* Artwork information */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: 24px 0 8px;
+  text-align: center;
+}
+
+.content h3 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--public-art-gold);
+}
+
+.content p {
+  margin: 5px 0;
+  color: var(--public-art-gold);
+}
+
+.content .artist {
+  color: var(--public-art-muted);
+  font-size: 0.85rem;
+}
+
+
+/* Artwork availability */
+
+.status {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.available {
+  border: 1px solid var(--public-art-gold);
+  color: var(--public-art-gold);
+}
+
+.sold {
+  border: 1px solid var(--public-art-border);
+  color: var(--public-art-muted);
+}
+
+
+/* View details */
+
+.viewDetails {
+  display: block;
+  margin-top: 20px;
+  padding: 8px 18px;
+
+  border: 1px solid var(--public-art-border);
+  border-radius: 8px;
+  color: var(--public-art-gold);
+
+  transition: background 0.3s ease;
+}
+
+.artworkLink:hover .viewDetails {
+  background: var(--public-art-image);
+}
+
+
+/* Empty gallery and errors */
+
+.empty {
+  padding: 40px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+
+/* Back to top */
+
+.backToTop {
+  display: block;
+  margin: 45px auto 0;
+  padding: 12px 24px;
+
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+
+  font: inherit;
+  cursor: pointer;
+}
+
+.backToTop:hover {
+  opacity: 0.7;
+}
+
+
+/* Keyboard accessibility */
+
+.filterButton:focus-visible,
+.clearButton:focus-visible,
+.backToTop:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 800px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    padding: 30px 16px;
+  }
+
+  .toolbar {
+    gap: 8px;
+  }
+
+  .filterButton {
+    padding: 12px;
+  }
+
+  .searchBox {
+    padding: 12px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .imageContainer {
+    height: 280px;
+  }
+
+  .suggestions a.suggestionItem {
+    padding: 10px;
+    gap: 8px;
+  }
+}

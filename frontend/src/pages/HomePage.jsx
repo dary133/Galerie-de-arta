@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { fetchArtworks } from "../api.js";
+import { fetchPublicArtworks } from "../api.js";
 import styles from "./HomePage.module.css";
 
 const FEATURED_TITLES = [
@@ -21,7 +21,7 @@ export default function HomePage() {
 
     async function loadArtworks() {
       try {
-        const data = await fetchArtworks();
+        const data = await fetchPublicArtworks();
 
         if (!ignore) {
           setArtworks(data);
@@ -72,7 +72,7 @@ export default function HomePage() {
         </div>
 
         <p className={styles.description}>
-          A selection of my favorite creations.
+          A selection of the most favorite artworks.
         </p>
 
         {loading && (
@@ -89,7 +89,7 @@ export default function HomePage() {
               {featuredArtworks.map((artwork) => (
                 <Link
                   key={artwork.id}
-                  to={`/artworks/${artwork.id}`}
+                  to={`/gallery/${artwork.id}`}
                   className={styles.artworkCard}
                 >
                   <div className={styles.imageFrame}>
@@ -125,7 +125,7 @@ export default function HomePage() {
           </>
         )}
 
-        <Link to="/" className={styles.exploreButton}>
+        <Link to="/gallery" className={styles.exploreButton}>
           Explore More →
         </Link>
       </section>

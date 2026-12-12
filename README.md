@@ -8,12 +8,23 @@ Art Gallery is a web application dedicated to discovering, showcasing, buying an
 | Field | Type | Notes |
 |---|---|---|
 | id | integer | Unique identifier for each artwork |
-| title | text | Artwork title; intended maximum length: 100 characters |
-| sold | boolean | `true` for sold and `false` for available |
+| title | text | Artwork title; maximum length: 100 characters |
+| sold | boolean | true for sold and false for available |
 | artwork_type | fixed values | Painting, Illustration, Digital Art |
-| image | text | Path to the artwork image in the React application |
-| category | relation (planned) | Landscape, Abstract, Animals |
-| user | relation (planned) | Artwork owner, intended for Week 11 |
+| image | text | Path or URL of the artwork image |
+| categorie_id | foreign key | References the artwork category |
+| user_id | foreign key | References the artist who owns the artwork |
+
+### User data model
+
+| Field | Type | Notes |
+|---|---|---|
+| id | integer | Unique identifier for each user |
+| nume | text | User's name |
+| email | text | Unique email address |
+| parola_hash | text | Password stored as a bcrypt hash |
+| account_role | fixed values | artist, customer |
+| created_at | timestamp | Account creation date |
 
 ### Sample data
 
@@ -25,9 +36,13 @@ These are the intended sample records for the gallery. Stage 2 represents artwor
 
 ### React gallery
 
-The React application displays artworks loaded from a custom REST API built with Node.js and Express. The initial collection includes 14 artworks.
-Artwork data is stored in the backend server's memory. The application supports adding artworks, changing their Sold/Available status and deleting them.
-Changes remain after refreshing the page but reset when the backend server is restarted.
+The React application displays artworks loaded from a custom REST API built with Node.js and Express.
+
+Artwork data is stored in MariaDB, with persistence provided by Docker volumes.
+
+Artists can add, view, edit and delete their own artworks. Customers and guests can explore the public gallery and view individual artwork details.
+
+Authentication is implemented using JWT, and passwords are securely stored as bcrypt hashes.
 
 ## Stage 1: static mockup
 
@@ -219,6 +234,35 @@ The Art Gallery application now uses a MariaDB database running in Docker. Artwo
 - Reusable form for adding and editing artworks.
 - Server-side validation and database error handling.
 - Database configuration using environment variables.
+
+## Stage 11: Authentication with JWT
+
+- User registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Protected backend routes.
+- Artwork ownership based on the authenticated user ID.
+- Users can manage only their own artworks.
+- Session persistence after page refresh.
+- Logout functionality.
+- Artist and Customer account types.
+- Public gallery accessible without authentication.
+- Public artwork detail pages.
+- Search autocomplete and artwork filtering.
+- Continue as guest functionality.
+
+### Account types
+
+- **Artist:** Can manage their own artwork collection.
+- **Customer:** Can explore the public gallery using a personal account.
+- **Guest:** Can explore the public gallery without creating an account.
+
+### Authentication and security
+
+Passwords are stored as bcrypt hashes. Protected API requests require a valid JWT. Artwork ownership is determined by the authenticated user ID, not by values submitted by the client.
+
+The JWT secret is configured through environment variables and is not published on GitHub.
+
 ## How to run
 
 ### HTML/CSS and JavaScript mockup (Stages 1–2)
@@ -252,10 +296,27 @@ Open a terminal from the project root:
 cd backend
 npm install
 cp .env.example .env
-npm run dev
 ```
 
 The database credentials in `backend/.env` must match the corresponding values in the root `.env` file.
+
+The backend requires a `JWT_SECRET` configured in `backend/.env`.
+
+A secure secret can be generated using:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Copy the generated secret into the `JWT_SECRET` variable in `backend/.env`.
+
+`JWT_EXPIRES_IN` defines the authentication token expiration time.
+
+Start the backend:
+
+```bash
+npm run dev
+```
 
 The API runs at `http://localhost:3001`.
 
@@ -300,15 +361,21 @@ Warning: resetting the database deletes all stored changes and restores the init
 
 ### API endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/health` | Check API status |
-| GET | `/artworks` | Get all artworks |
-| GET | `/artworks/:id` | Get artwork details |
-| POST | `/artworks` | Create an artwork |
-| PATCH | `/artworks/:id` | Update an artwork |
-| DELETE | `/artworks/:id` | Delete an artwork |
-| GET | `/categories` | Get all artwork categories |
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/health` | Check API status | Public |
+| POST | `/auth/register` | Register a new user | Public |
+| POST | `/auth/login` | Authenticate a user | Public |
+| GET | `/auth/me` | Get the authenticated user | Authenticated |
+| GET | `/gallery` | Get all public artworks | Public |
+| GET | `/gallery/:id` | Get public artwork details | Public |
+| GET | `/artworks` | Get the artist's own artworks | Artist |
+| GET | `/artworks/:id` | Get details of an owned artwork | Artist |
+| POST | `/artworks` | Create an artwork | Artist |
+| PATCH | `/artworks/:id` | Update an owned artwork | Artist |
+| DELETE | `/artworks/:id` | Delete an owned artwork | Artist |
+| GET | `/categories` | Get all artwork categories | Public |
+| POST | `/uploads` | Upload an artwork image | Artist |
 
 ## AI usage
 
@@ -324,14 +391,13 @@ Warning: resetting the database deletes all stored changes and restores the init
 | ChatGPT | Understanding React Router, dynamic detail pages, `useParams`, navigation, shared layout and CSS Modules in Stage 8 |
 | ChatGPT | Understanding Node.js, Express, REST routes, server-side validation, HTTP status codes, CORS and API testing with curl in Stage 9 |
 | ChatGPT | Understanding MariaDB, Docker Compose, relational databases, primary and foreign keys, parameterized SQL queries, LEFT JOIN, data persistence and full CRUD operations in Stage 10 |
+| ChatGPT | Understanding JWT authentication, bcrypt password hashing, protected routes, user ownership, session management and React state management in Stage 11 |
 
-Detailed AI logs are available in `ai-log/etapa-01.md`, `ai-log/etapa-02.md`, `ai-log/etapa-03.md`, `ai-log/etapa-04.md`, `ai-log/etapa-05.md`, `ai-log/etapa-06.md`, `ai-log/etapa-07.md`, `ai-log/etapa-08.md` and `ai-log/etapa-09.md`.
+Detailed AI logs for Stages 1–11 are available in the [ai-log](ai-log/) directory.
 
 ## Verification checklists
 
-The tables document the requirements for Stages 1–8. Each row identifies the corresponding implementation or documentation and a method for verifying it.
-
-Stage 9 verification permalinks will be added after the implementation is committed to GitHub.
+The tables document the requirements for each completed stage. Each row identifies the corresponding implementation or documentation and a method for verifying it.
 
 
 ### Stage 1 checklist
@@ -446,6 +512,21 @@ Stage 9 verification permalinks will be added after the implementation is commit
 | S9-R5 | CORS is configured and the browser console has no CORS errors | [app.js](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/backend/src/app.js) | Open the application and inspect the browser console |
 | S9-R6 | README contains Stage 9 documentation and the corresponding AI log | [README.md](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/README.md), [etapa-09.md](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/ai-log/etapa-09.md) | Read Stage 9 documentation and AI log |
 | S9-R7 | Stage 9 implementation is published in Git history | [Stage 9 commit](https://github.com/dary133/Galerie-de-arta/commit/c741513c20fd227ea33482436ddd8786dc65f4b9) | Inspect the commit history |
+
+### Stage 10: Checklist
+
+| ID | Requirement | Where (permalink) | How to check |
+|---|---|---|---|
+| S10-R1 | Three tables with primary and foreign keys | [schema.sql](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/database/schema.sql) | Check the users, categories and artworks tables |
+| S10-R2 | Data survives server and container restart | [docker-compose.yml](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/docker-compose.yml) | Add an artwork, restart the server and container, then refresh |
+| S10-R3 | Artwork list shows the category name via JOIN | [artworks.js](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/backend/src/routes/artworks.js) | Open the gallery and check category names |
+| S10-R4 | Add, edit, toggle sold status and delete artworks from the UI | [GalleryPage.jsx](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/frontend/src/pages/GalleryPage.jsx), [ArtworkDetailPage.jsx](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/frontend/src/pages/ArtworkDetailPage.jsx) | Test each CRUD operation in the interface |
+| S10-R5 | SQL queries use parameterized values | [artworks.js](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/backend/src/routes/artworks.js) | Check that SQL queries use parameter placeholders |
+| S10-R6 | .env is not on GitHub and the application uses a dedicated database user | [.gitignore](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/.gitignore), [backend/.gitignore](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/backend/.gitignore), [.env.example](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/backend/.env.example) | Check repository files and database configuration |
+| S10-R7 | Docker Compose starts the database and supports resetting the initial data | [docker-compose.yml](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/docker-compose.yml), [schema.sql](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/database/schema.sql) | Run docker compose up -d and test docker compose down -v in a separate test environment |
+| S10-R8 | README Stage 10 section and AI log | [README.md](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/README.md), [AI log](https://github.com/dary133/Galerie-de-arta/blob/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce/ai-log/etapa-10.md) | Read the documentation |
+| S10-R9 | Stage 10 commit pushed to GitHub | [Stage 10 commit](https://github.com/dary133/Galerie-de-arta/commit/1b4a9aaa6b69b139b9ec50c64e6f6b02778ba6ce) | Check the GitHub commit history |
+
 ## Status
 
 - [x] Stage 1: static mockup
@@ -457,5 +538,6 @@ Stage 9 verification permalinks will be added after the implementation is commit
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
-- [ ] Stage 10: MariaDB and full CRUD
-- [ ] Stage 11: authentication with JWT
+- [x] Stage 10: MariaDB and full CRUD
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose

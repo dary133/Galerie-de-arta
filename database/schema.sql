@@ -1,6 +1,5 @@
-
 -- Art Gallery database
--- Stage 10: MariaDB and full CRUD
+-- Stage 11: Authentication with JWT
 
 SET NAMES utf8mb4;
 
@@ -21,6 +20,7 @@ CREATE TABLE users (
   nume VARCHAR(100) NOT NULL,
   email VARCHAR(255) NOT NULL UNIQUE,
   parola_hash VARCHAR(255) NOT NULL,
+  account_role ENUM('artist', 'customer') NOT NULL DEFAULT 'artist',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -69,17 +69,17 @@ INSERT INTO categories (id, nume) VALUES
   (4, 'Abstract'),
   (5, 'Fantasy');
 
--- Demo user
--- Authentication will be implemented in Stage 11
+-- Demo users
+-- Password for both accounts: parola123
 
-INSERT INTO users (id, nume, email, parola_hash)
-VALUES (
-  1,
-  'Demo User',
-  'demo@artgallery.local',
-  'not-set-until-s11'
-);
+INSERT INTO users (id, nume, email, parola_hash) VALUES
+  (1, 'Daria', 'daria@artgallery.local',
+   '$2b$10$t0vpBmulRpZr7raiXymRAu6q6ZzWAkJmB2TLheSc2e88E16LKVLDW'),
 
+  (2, 'Mihai', 'mihai@artgallery.local',
+   '$2b$10$t0vpBmulRpZr7raiXymRAu6q6ZzWAkJmB2TLheSc2e88E16LKVLDW');
+
+-- Initial artworks
 -- Initial artworks
 
 INSERT INTO artworks
@@ -146,12 +146,12 @@ VALUES
    FALSE, 'Digital Art',
    '/tablouri/beach.jpeg'),
 
-  (13, 1, 3,
+  (13, 2, 3,
    'Pink Panther',
    FALSE, 'Painting',
    '/tablouri/pink_panther.png'),
 
-  (14, 1, 5,
+  (14, 2, 5,
    'Christmas Underwater',
    FALSE, 'Painting',
    '/tablouri/christmas_underwater.png');

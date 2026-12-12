@@ -1,12 +1,12 @@
-
 import { Router } from "express";
 import { pool } from "../db.js";
 import { parseId, validateArtwork } from "../validation.js";
 
 const router = Router();
 
-// Stage 10: demo user
-const DEMO_USER_ID = 1;
+// Stage 11: ownership rule
+// The user ID comes exclusively from req.user.id,
+// obtained from the verified JWT token.
 
 // Select artworks together with category names
 const SELECT_ARTWORK = `
@@ -31,7 +31,7 @@ function mapArtwork(row) {
   };
 }
 
-// Get a single artwork from the database
+// Get a single artwork belonging to the current user
 async function getArtwork(id, userId) {
   const [rows] = await pool.query(
     `${SELECT_ARTWORK}
@@ -56,7 +56,7 @@ async function loadArtwork(req, res) {
     return null;
   }
 
-  const artwork = await getArtwork(id, DEMO_USER_ID);
+  const artwork = await getArtwork(id, req.user.id);
 
   if (!artwork) {
     res.status(404).json({
@@ -75,7 +75,7 @@ router.get("/", async (req, res) => {
     `${SELECT_ARTWORK}
      WHERE a.user_id = ?
      ORDER BY a.id ASC`,
-    [DEMO_USER_ID]
+    [req.user.id]
   );
 
   res.status(200).json(rows.map(mapArtwork));
@@ -105,7 +105,7 @@ router.post("/", async (req, res) => {
       (user_id, categorie_id, title, sold, artwork_type, image)
      VALUES (?, ?, ?, ?, ?, ?)`,
     [
-      DEMO_USER_ID,
+      req.user.id,
       data.categorie_id,
       data.title,
       data.sold,
@@ -116,7 +116,7 @@ router.post("/", async (req, res) => {
 
   const artwork = await getArtwork(
     result.insertId,
-    DEMO_USER_ID
+    req.user.id
   );
 
   res.status(201).json(artwork);
@@ -158,13 +158,13 @@ router.patch("/:id", async (req, res) => {
     [
       ...columns.map((column) => data[column]),
       artwork.id,
-      DEMO_USER_ID
+      req.user.id
     ]
   );
 
   const updatedArtwork = await getArtwork(
     artwork.id,
-    DEMO_USER_ID
+    req.user.id
   );
 
   res.status(200).json(updatedArtwork);
@@ -178,7 +178,7 @@ router.delete("/:id", async (req, res) => {
 
   await pool.query(
     "DELETE FROM artworks WHERE id = ? AND user_id = ?",
-    [artwork.id, DEMO_USER_ID]
+    [artwork.id, req.user.id]
   );
 
   res.status(204).end();

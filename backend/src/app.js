@@ -1,11 +1,15 @@
-
 import express from "express";
 import cors from "cors";
 import artworksRouter from "./routes/artworks.js";
 import categoriesRouter from "./routes/categories.js";
+import authRouter from "./routes/auth.js";
+import { requireAuth } from "./middleware/auth.js";
+import galleryRouter from "./routes/gallery.js";
+
 import uploadsRouter, {
   uploadDirectory
 } from "./routes/uploads.js";
+
 const app = express();
 
 // Configure CORS
@@ -15,7 +19,6 @@ app.use(
   })
 );
 
-
 app.use(express.json());
 
 // Health check
@@ -23,20 +26,26 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-// Artwork routes
-app.use("/artworks", artworksRouter);
+// Authentication routes
+app.use("/auth", authRouter);
+// Public gallery
+app.use("/gallery", galleryRouter);
+// Protected artwork routes
+app.use("/artworks", requireAuth, artworksRouter);
 
 // Category routes
 app.use("/categories", categoriesRouter);
 
-// Artwork image uploads
-app.use("/uploads", uploadsRouter);
-
+// Serve uploaded artwork images
 app.use("/uploads", express.static(uploadDirectory, {
   setHeaders(res) {
     res.setHeader("X-Content-Type-Options", "nosniff");
   }
 }));
+
+// Protected artwork image uploads
+app.use("/uploads", requireAuth, uploadsRouter);
+
 // Unknown routes
 app.use((req, res) => {
   res.status(404).json({
