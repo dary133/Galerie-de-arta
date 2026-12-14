@@ -23,7 +23,7 @@ Art Gallery is a web application dedicated to discovering, showcasing, buying an
 | nume | text | User's name |
 | email | text | Unique email address |
 | parola_hash | text | Password stored as a bcrypt hash |
-| account_role | fixed values | artist, customer |
+| account_role | fixed values | Reserved for future role-based access |
 | created_at | timestamp | Account creation date |
 
 ### Sample data
@@ -40,7 +40,7 @@ The React application displays artworks loaded from a custom REST API built with
 
 Artwork data is stored in MariaDB, with persistence provided by Docker volumes.
 
-Artists can add, view, edit and delete their own artworks. Customers and guests can explore the public gallery and view individual artwork details.
+Authenticated users can add, view, edit and delete their own artworks. All visitors can explore the public gallery and view individual artwork details.
 
 Authentication is implemented using JWT, and passwords are securely stored as bcrypt hashes.
 
@@ -245,16 +245,30 @@ The Art Gallery application now uses a MariaDB database running in Docker. Artwo
 - Users can manage only their own artworks.
 - Session persistence after page refresh.
 - Logout functionality.
-- Artist and Customer account types.
 - Public gallery accessible without authentication.
 - Public artwork detail pages.
 - Search autocomplete and artwork filtering.
 - Continue as guest functionality.
 
+## Stage 12: Docker Compose
+
+The entire Art Gallery application runs using Docker Compose.
+
+- MariaDB stores artwork and user data.
+- The backend runs in a Node.js container.
+- The React frontend is built using a multi-stage Dockerfile and served by nginx.
+- Docker Compose manages all three services.
+- The backend waits for the database to become available.
+- Environment variables are used for application configuration.
+- Docker volumes preserve database records and uploaded artwork images.
+- nginx supports React Router navigation and detail page refreshes.
+- The backend container runs as a non-root user.
+
+The application can be started with a single command without installing Node.js locally.
+
 ### Account types
 
-- **Artist:** Can manage their own artwork collection.
-- **Customer:** Can explore the public gallery using a personal account.
+- **Authenticated user:** Can manage their own artwork collection and explore the public gallery.
 - **Guest:** Can explore the public gallery without creating an account.
 
 ### Authentication and security
@@ -264,10 +278,47 @@ Passwords are stored as bcrypt hashes. Protected API requests require a valid JW
 The JWT secret is configured through environment variables and is not published on GitHub.
 
 ## How to run
+### Docker Compose (recommended)
 
+Make sure Docker Desktop is installed and running.
+
+From the project root, copy `.env.example` to `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Configure the database credentials and generate a secure JWT secret for personal use.
+
+Start the entire application:
+
+```bash
+docker compose up --build -d
+```
+
+- Application: http://localhost:8080
+- Backend API: http://localhost:3001
+- Health check: http://localhost:3001/health
+
+Check the running services:
+
+```bash
+docker compose ps
+```
+
+Stop the application without deleting stored data:
+
+```bash
+docker compose down
+```
 ### HTML/CSS and JavaScript mockup (Stages 1–2)
 
 Open `mockup/index.html` in a browser. JavaScript results and validation messages can be viewed in the browser developer console (F12).
+## Local development
+
+The following instructions are intended for local development without running the complete Docker Compose stack.
+
+To run the backend separately, MariaDB must publish port 3306 to the host machine. The default Stage 12 configuration keeps the database accessible only within the Docker network.
 
 ### Database (MariaDB)
 
@@ -357,7 +408,7 @@ docker compose down -v
 docker compose up -d
 ```
 
-Warning: resetting the database deletes all stored changes and restores the initial data from `database/schema.sql`.
+Warning: running `docker compose down -v` deletes database records and uploaded artwork images stored in Docker volumes. The database is initialized again from `database/schema.sql`.
 
 ### API endpoints
 
@@ -392,8 +443,9 @@ Warning: resetting the database deletes all stored changes and restores the init
 | ChatGPT | Understanding Node.js, Express, REST routes, server-side validation, HTTP status codes, CORS and API testing with curl in Stage 9 |
 | ChatGPT | Understanding MariaDB, Docker Compose, relational databases, primary and foreign keys, parameterized SQL queries, LEFT JOIN, data persistence and full CRUD operations in Stage 10 |
 | ChatGPT | Understanding JWT authentication, bcrypt password hashing, protected routes, user ownership, session management and React state management in Stage 11 |
+| ChatGPT | Understanding Dockerfiles, multi-stage builds, Docker Compose, nginx, container networking, environment variables, persistent volumes and application testing in Stage 12 |
 
-Detailed AI logs for Stages 1–11 are available in the [ai-log](ai-log/) directory.
+Detailed AI logs for Stages 1–12 are available in the [ai-log](ai-log/) directory.
 
 ## Verification checklists
 
@@ -513,7 +565,7 @@ The tables document the requirements for each completed stage. Each row identifi
 | S9-R6 | README contains Stage 9 documentation and the corresponding AI log | [README.md](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/README.md), [etapa-09.md](https://github.com/dary133/Galerie-de-arta/blob/c741513c20fd227ea33482436ddd8786dc65f4b9/ai-log/etapa-09.md) | Read Stage 9 documentation and AI log |
 | S9-R7 | Stage 9 implementation is published in Git history | [Stage 9 commit](https://github.com/dary133/Galerie-de-arta/commit/c741513c20fd227ea33482436ddd8786dc65f4b9) | Inspect the commit history |
 
-### Stage 10: Checklist
+### Stage 10 Checklist
 
 | ID | Requirement | Where (permalink) | How to check |
 |---|---|---|---|
@@ -554,4 +606,4 @@ The tables document the requirements for each completed stage. Each row identifi
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
 - [x] Stage 11: authentication with JWT
-- [ ] Stage 12: Docker Compose
+- [x] Stage 12: Docker Compose
